@@ -1,0 +1,5 @@
+"use strict";
+const cases={lead:[["Lead the team.","/liːd/","To guide"],["Lead is a metal.","/lɛd/","A chemical element"]],read:[["I read every morning.","/riːd/","Present tense"],["I read it yesterday.","/rɛd/","Past tense"]],wind:[["The wind is rising.","/wɪnd/","Moving air"],["Wind the clock.","/waɪnd/","To turn a mechanism"]]};
+const chamber=document.querySelector(".chamber");
+function render(reset=false){const word=chamber.querySelector('input[name="word"]:checked').value;const pair=cases[word];if(reset)chamber.querySelector('input[name="context"][value="0"]').checked=true;const index=Number(chamber.querySelector('input[name="context"]:checked').value);document.getElementById("context-0").textContent=pair[0][0];document.getElementById("context-1").textContent=pair[1][0];document.getElementById("result-word").textContent=word;document.getElementById("result-ipa").textContent=pair[index][1];document.getElementById("result-meaning").textContent=pair[index][2];}
+if(chamber){chamber.addEventListener("change",event=>{if(event.target.matches('input[name="word"],input[name="context"]'))render(event.target.name==="word");});render();}
