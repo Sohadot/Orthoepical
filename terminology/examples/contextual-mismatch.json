@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "illustrative",
+  "error_type": "orthoepical_error",
+  "subtypes": [
+    "contextual_mismatch"
+  ],
+  "locale": "en-US",
+  "target": "lead",
+  "context": "Lead is a metal.",
+  "accepted_ipa": [
+    "lɛd"
+  ],
+  "observed_ipa": "liːd",
+  "reference": {
+    "basis": "illustrative",
+    "source": "Constructed pedagogical example; not an observed model output",
+    "scope": "English sentence referring to the metal"
+  },
+  "assessment": "illustrative"
+}
