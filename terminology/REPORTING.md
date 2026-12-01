@@ -11,7 +11,7 @@ Schema: [`error-record.schema.json`](error-record.schema.json) v1.1 (v1.0 record
 
 Accent, dialect and language-specific adaptation are not errors in themselves. If the evidence is missing or conflicting, report `"assessment": "unresolved"`.
 
-## Four kinds of record
+## Record kinds and assessments
 | `record_kind` | `assessment` | Meaning |
 | --- | --- | --- |
 | `illustrative` | `illustrative` | Constructed teaching example. No `system` or `observed_on`. |
@@ -51,4 +51,4 @@ Use `;` to separate multiple `subtypes` or `accepted_ipa` values.
 
 ## Validated examples
 - [contextual-mismatch.json](examples/contextual-mismatch.json) — *lead* (illustrative, v1.0)
-- [lexical-stress.json](examples/lexical-stress.json) — *orthoepical* (illustrative, v1.1)
+- [lexical-stress.json](examples/lexical-stress.json) — *photograph* (illustrative, v1.1)
