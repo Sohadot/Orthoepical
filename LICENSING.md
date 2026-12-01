@@ -14,7 +14,7 @@ Machine-readable form: [`licensing/manifest.json`](licensing/manifest.json).
 | Machine-readable reporting examples | `terminology/examples/*.json` | MIT | Proposed |
 | Pronunciation reference schema | `data/schemas/*.schema.json` | MIT | Proposed |
 | Future datasets | `data/reference/`, `data/exports/` | Release-specific, decided per release from verified source rights | Not yet determined; no records released |
-| Research candidates and source manifest | `data/candidates/`, `data/sources/` | Rights reserved (internal research; contains third-party references) | Not for redistribution |
+| Research candidates and source manifest | `data/candidates/`, `data/sources/` | Rights reserved for original research notes; public source-link inventory | Not for redistribution |
 | Brand identity, logo, wordmark, social artwork, website design, governance and all other unspecified original material | `design/`, `site/`, `governance/`, everything else | All rights reserved | Default |
 
 A blanket MIT or Creative Commons license for the whole repository is explicitly rejected.
@@ -22,11 +22,11 @@ A blanket MIT or Creative Commons license for the whole repository is explicitly
 ## Boundaries
 - Open licenses on terminology or schemas grant no right in the Orthoepical name, brand, wordmark, logo, trademark (none is claimed as registered) or the orthoepical.com domain.
 - Ordinary linguistic words such as *orthoepy*, *orthoepical* and the phrase *orthoepical error* are part of the language. Using them needs no permission from Sohadot.
-- Third-party sources cited in `data/sources/` remain under their own terms. They are used for verification; their text is not redistributed unless the manifest records a compatible license.
+- Third-party sources cited in `data/sources/` remain under their own terms. They are used for verification; pending pronunciation transcriptions are withheld from the public inventory until a documented rights decision. Public branches and PR history are not private.
 - A licensed release stays licensed after any transfer of the domain or asset package.
 
 ## Ownership and dependency check (2026-12-01)
-- All commits in the repository history are authored by the repository owner account; content is attributed to Sohadot. The legal relationship between the commit author and Sohadot is for the owner to confirm before a grant.
+- Repository attribution is Sohadot; commit authorship does not establish legal ownership. The owner must confirm rights and authority before any grant.
 - Runtime dependencies: none (static HTML/CSS/JS, no third-party scripts, fonts or trackers).
 - Build-time tools: Python 3 standard library, librsvg `rsvg-convert` (LGPL, not distributed), DejaVu fonts (DejaVu/Bitstream Vera license, permissive) rasterized into the social card PNG — glyph rendering in an image is permitted by that license. CI-only: `jsonschema` (MIT), `libxml2-utils` (MIT).
 - Cited dictionaries (Collins, Cambridge, Merriam-Webster) and Wiktionary (CC BY-SA 4.0) are referenced by URL, not copied.
