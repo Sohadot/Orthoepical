@@ -288,6 +288,15 @@
     "replacement_note": {
       "type": "string",
       "minLength": 1
+    },
+    "research_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{3}$"
+      },
+      "uniqueItems": true,
+      "description": "Public source leads, not evidence of accepted pronunciations."
     }
   },
   "allOf": [
