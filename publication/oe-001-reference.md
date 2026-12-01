@@ -37,7 +37,7 @@ Out of scope: wrong lexical choice (a lexical or semantic error); noise, clippin
 Not errors in themselves: legitimate accents, dialects, language-specific adaptations and established exonyms. An explicitly established preference (for example a person's own name) applies only within its documented scope. Missing, insufficient or conflicting evidence warrants an *unresolved* assessment, not a confirmed error.
 
 ## 4. Relationship to existing terminology
-*Pronunciation error* is the established general category in speech-quality work and remains valid. *orthoepical_error* is a narrower label for cases where the judgement depends on context, lexical stress, a set of accepted variants, or named-entity identity. Records carry `parent_category: pronunciation_error` so existing pipelines can aggregate them. OE-001 is distinct from naturalness and intelligibility measures, which it does not replace. Existing pronunciation-robustness evaluations (for example Artificial Analysis's methodology) address related ground; they are cited as related work, not as endorsements.
+*Pronunciation error* is the established general category in speech-quality work and remains valid. *orthoepical_error* is a narrower label for cases where the judgement depends on context, lexical stress, a set of accepted variants, or named-entity identity. Records may carry `parent_category: pronunciation_error` so existing pipelines can aggregate them. OE-001 is distinct from naturalness and intelligibility measures, which it does not replace. Existing pronunciation-robustness evaluations (for example Artificial Analysis's methodology) address related ground; they are cited as related work, not as endorsements.
 
 ## 5. Illustrative reporting examples
 Both examples are constructed for teaching. They are not observed model outputs.
@@ -50,7 +50,7 @@ Both examples are constructed for teaching. They are not observed model outputs.
    "scope": "English sentence referring to the metal"}, "assessment": "illustrative"}
 ```
 
-A lexical-stress example (`terminology/examples/lexical-stress.json`) shows *orthoepical* with stress shifted to the second syllable. Suggested subtypes (non-exclusive): `contextual_mismatch`, `phonemic_deviation`, `lexical_stress_error`, `named_entity_mismatch`.
+A lexical-stress example (`terminology/examples/lexical-stress.json`) shows a constructed stress contrast for *photograph*. Suggested subtypes (non-exclusive): `contextual_mismatch`, `phonemic_deviation`, `lexical_stress_error`, `named_entity_mismatch`.
 
 ## 6. Practical engineering applications
 - **Regression triage**: label pronunciation regressions that pass naturalness checks.
@@ -68,10 +68,10 @@ A confirmed assessment needs a cited reference with stated scope. Reference reco
 - Syntactic validity of PLS/SSML exports does not imply compatibility with any speech engine; none has been tested.
 - English-first documentation may under-serve languages whose pronunciation norms are not codified in dictionaries.
 
-## 9. References (verified 2026-12-01)
+## 9. References and source leads (checked or located 2026-12-01)
 - Cambridge Dictionary, "orthoepy". https://dictionary.cambridge.org/us/dictionary/english/orthoepy
 - Merriam-Webster, "orthoepy" (with orthoepic, orthoepically). https://www.merriam-webster.com/dictionary/orthoepy
-- Collins English Dictionary, "orthoepical". https://www.collinsdictionary.com/dictionary/english/orthoepical (refuses automated retrieval; last checked manually in Sprint 01)
+- Collins English Dictionary, "orthoepical". https://www.collinsdictionary.com/dictionary/english/orthoepical (exact entry located; direct automated retrieval blocked; no manual verification asserted)
 - W3C, Pronunciation Lexicon Specification (PLS) Version 1.0. https://www.w3.org/TR/pronunciation-lexicon/
 - W3C, Speech Synthesis Markup Language (SSML) Version 1.1. https://www.w3.org/TR/speech-synthesis11/
 - IETF BCP 47 / RFC 5646, Tags for Identifying Languages. https://www.rfc-editor.org/rfc/rfc5646
