@@ -1,0 +1,84 @@
+{
+  "manifest_version": "1.0",
+  "status": "proposed",
+  "approved_by": null,
+  "approved_on": null,
+  "default": {
+    "license": "LicenseRef-All-Rights-Reserved",
+    "holder": "Sohadot"
+  },
+  "scopes": [
+    {
+      "id": "terminology-docs",
+      "paths": [
+        "terminology/orthoepical-error.md",
+        "publication/oe-001-reference.md"
+      ],
+      "license": "CC-BY-4.0",
+      "status": "proposed"
+    },
+    {
+      "id": "error-record-schema",
+      "paths": [
+        "terminology/error-record.schema.json"
+      ],
+      "license": "MIT",
+      "status": "proposed"
+    },
+    {
+      "id": "reporting-examples",
+      "paths": [
+        "terminology/examples/*.json"
+      ],
+      "license": "MIT",
+      "status": "proposed"
+    },
+    {
+      "id": "reference-schema",
+      "paths": [
+        "data/schemas/*.schema.json"
+      ],
+      "license": "MIT",
+      "status": "proposed"
+    },
+    {
+      "id": "datasets",
+      "paths": [
+        "data/reference/*",
+        "data/exports/*"
+      ],
+      "license": null,
+      "status": "undetermined",
+      "note": "Release-specific; decided from verified source rights. No records released."
+    },
+    {
+      "id": "research",
+      "paths": [
+        "data/candidates/*",
+        "data/sources/*"
+      ],
+      "license": "LicenseRef-All-Rights-Reserved",
+      "status": "default"
+    },
+    {
+      "id": "brand-and-site",
+      "paths": [
+        "design/*",
+        "site/*",
+        "governance/*"
+      ],
+      "license": "LicenseRef-All-Rights-Reserved",
+      "status": "default"
+    }
+  ],
+  "no_rights_in": [
+    "Orthoepical name and wordmark",
+    "logo and visual identity",
+    "orthoepical.com domain"
+  ],
+  "ordinary_terms_free": [
+    "orthoepy",
+    "orthoepical",
+    "orthoepical error"
+  ]
+}

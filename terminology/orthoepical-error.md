@@ -18,7 +18,7 @@ Orthoepical is an existing adjective related to orthoepy. OE-001 proposes an ope
 - named_entity_mismatch: name pronunciation conflicts with scoped reference.
 
 ## Usage
-Illustrative: lead read as /liːd/ in a sentence about the metal, where /lɛd/ is expected. Constructed example, not observed model failure. See [record](examples/contextual-mismatch.json) and [schema](error-record.schema.json).
+Illustrative: lead read as /liːd/ in a sentence about the metal, where /lɛd/ is expected. Constructed example, not observed model failure. See [record](examples/contextual-mismatch.json), [schema](error-record.schema.json) (v1.1, adds optional `parent_category: pronunciation_error`) and the [reporting quick reference](REPORTING.md).
 
 ## Sources and related work
 - [Collins: orthoepical](https://www.collinsdictionary.com/dictionary/english/orthoepical)

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use OE-001, please cite this versioned reference. No DOI has been issued yet."
+type: software
+title: "Orthoepical Error (OE-001): An Operational Definition for Pronunciation Integrity in Voice AI"
+version: "1.0.0"
+date-released: "2026-12-01"
+authors:
+  - name: "Sohadot"
+repository-code: "https://github.com/Sohadot/Orthoepical"
+url: "https://orthoepical.com/orthoepical-error/"
+abstract: >-
+  Proposed operational terminology for Voice AI: an orthoepical error (OE-001)
+  is a pronunciation outside the contextually appropriate and linguistically
+  accepted set, or in conflict with an applicable established pronunciation,
+  even when speech is fluent. Specializes the general category
+  pronunciation_error. Not an established standard.
+keywords:
+  - voice-ai
+  - pronunciation
+  - text-to-speech
+  - speech-synthesis
+  - orthoepy
+  - pronunciation-integrity
+  - ipa
+  - ssml
+  - pls
+# license: intentionally omitted until the owner approves the proposal in LICENSING.md
+# identifiers: add the Zenodo DOI here only after a real deposit exists

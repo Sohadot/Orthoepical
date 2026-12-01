@@ -1,0 +1,38 @@
+{
+  "_status": "PREPARED, NOT SUBMITTED. Requires owner approval and an approved license. Move to /.zenodo.json only when enabling the Zenodo GitHub integration.",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "title": "Orthoepical Error (OE-001): An Operational Definition for Pronunciation Integrity in Voice AI",
+  "version": "1.0.0",
+  "publication_date": "2026-12-01",
+  "creators": [
+    {
+      "name": "Sohadot"
+    }
+  ],
+  "description": "Proposed operational terminology for pronunciation integrity in Voice AI. Defines OE-001 (orthoepical error), its boundaries, relation to pronunciation_error, a JSON reporting schema, evidence requirements and limitations. Not an established standard; no independent adoption claimed.",
+  "keywords": [
+    "voice AI",
+    "pronunciation",
+    "text-to-speech",
+    "orthoepy",
+    "pronunciation integrity",
+    "IPA",
+    "SSML",
+    "PLS"
+  ],
+  "license": "cc-by-4.0  <-- PROPOSED; confirm before submission",
+  "related_identifiers": [
+    {
+      "identifier": "https://orthoepical.com/orthoepical-error/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Sohadot/Orthoepical",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}

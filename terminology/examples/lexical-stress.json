@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1",
+  "record_kind": "illustrative",
+  "error_type": "orthoepical_error",
+  "parent_category": "pronunciation_error",
+  "subtypes": [
+    "lexical_stress_error"
+  ],
+  "locale": "en-US",
+  "target": "photograph",
+  "context": "The photograph is clear.",
+  "accepted_ipa": [
+    "ˈfoʊtəɡræf"
+  ],
+  "observed_ipa": "foʊˈtəɡræf",
+  "reference": {
+    "basis": "illustrative",
+    "source": "Constructed pedagogical stress contrast; not an observed model output or reviewed dataset entry.",
+    "scope": "General American English"
+  },
+  "assessment": "illustrative"
+}

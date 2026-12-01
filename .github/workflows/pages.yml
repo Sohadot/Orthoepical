@@ -14,12 +14,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install rasterizer and fonts
-        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install rasterizer, fonts, XML tools and validator
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-dejavu-core libxml2-utils
+          python -m pip install "jsonschema==4.23.0"
+      - name: Fetch W3C PLS 1.0 and SSML 1.1 schemas
+        run: |
+          mkdir -p "$RUNNER_TEMP/xsd" && cd "$RUNNER_TEMP/xsd"
+          for u in https://www.w3.org/TR/pronunciation-lexicon/pls.xsd https://www.w3.org/TR/speech-synthesis11/synthesis.xsd https://www.w3.org/TR/speech-synthesis11/synthesis-nonamespace.xsd https://www.w3.org/2001/xml.xsd; do curl -fsSL --retry 3 -O "$u"; done
+          sed -i 's#http://www.w3.org/2001/xml.xsd#xml.xsd#' pls.xsd synthesis.xsd synthesis-nonamespace.xsd
+      - name: Validate terminology, evidence data, licensing and exports
+        run: python scripts/validate_data.py --xsd-dir "$RUNNER_TEMP/xsd"
       - name: Build and verify public artifact
         run: |
-          python3 scripts/build.py
-          python3 scripts/check_site.py
+          python scripts/build.py
+          python scripts/check_site.py
           node --check site/assets/chamber.js
       - uses: actions/upload-artifact@v4
         with:

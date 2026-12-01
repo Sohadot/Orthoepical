@@ -12,7 +12,7 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "site", DIST)
     subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", "-o",
-                    str(DIST / "assets/social-card-v1.png"),
+                    str(DIST / "assets/social-card-v2.png"),
                     str(ROOT / "design/social-card.svg")], check=True)
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     print("Built dist/ with 1200x630 social preview")

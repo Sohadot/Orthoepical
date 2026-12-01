@@ -1,0 +1,8 @@
+{
+  "collection": "Orthoepical Global Reference Seed",
+  "version": "0.1.0",
+  "status": "not_released",
+  "license": null,
+  "notice": "Accepted records only. Empty until records pass the acceptance gate in methodology/evidence-acceptance.md.",
+  "records": []
+}

@@ -1,0 +1,480 @@
+{
+  "collection": "Orthoepical Global Reference Seed",
+  "version": "0.1.0",
+  "status": "research_candidates_not_for_release",
+  "notice": "Public research inventory only: source leads and status, no pending transcriptions; no accepted or licensed dataset records.",
+  "records": [
+    {
+      "id": "G50-001",
+      "status": "candidate",
+      "orthography": "orthoepical",
+      "script": "Latn",
+      "language": "English",
+      "locale": "en-US",
+      "target_type": "common_word",
+      "research_focus": "Lexical stress and self-reference: the asset's own name.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "partial",
+        "E2": "not_applicable",
+        "E3": "pending",
+        "notes": "Related forms located; exact headword requires direct verification."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Linguist or phonetician with professional competence in English."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Pronunciation of orthoepical inferred from related forms.",
+        "RP forms not yet sourced.",
+        "Self-referential to the asset name: requires an independent reviewer with no Sohadot affiliation."
+      ],
+      "research_source_ids": [
+        "SRC-002",
+        "SRC-003"
+      ]
+    },
+    {
+      "id": "G50-002",
+      "status": "candidate",
+      "orthography": "lead",
+      "script": "Latn",
+      "language": "English",
+      "locale": "en-US",
+      "target_type": "homograph",
+      "research_focus": "Context-dependent pronunciation (verb vs metal).",
+      "context_dependent": true,
+      "contexts": [
+        {
+          "id": "c1",
+          "text": "Lead the team.",
+          "meaning": "to guide (verb)"
+        },
+        {
+          "id": "c2",
+          "text": "Lead is a metal.",
+          "meaning": "the chemical element (noun)"
+        }
+      ],
+      "pronunciations": [],
+      "evidence": {
+        "E1": "verified",
+        "E2": "not_applicable",
+        "E3": "pending",
+        "notes": "Both contextual readings previously checked; reconfirm when preparing rights-cleared transcription."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Linguist or phonetician with professional competence in English."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Context sentences are constructed by the compiler.",
+        "Other senses (e.g. 'lead' in electronics) not covered."
+      ],
+      "research_source_ids": [
+        "SRC-001",
+        "SRC-019"
+      ]
+    },
+    {
+      "id": "G50-003",
+      "status": "candidate",
+      "orthography": "couvent",
+      "script": "Latn",
+      "language": "French",
+      "locale": "fr-FR",
+      "target_type": "homograph",
+      "research_focus": "Grammatical and contextual pronunciation: noun vs verb form.",
+      "context_dependent": true,
+      "contexts": [
+        {
+          "id": "c1",
+          "text": "Le couvent est fermé.",
+          "meaning": "the convent (noun)"
+        },
+        {
+          "id": "c2",
+          "text": "Les poules couvent leurs œufs.",
+          "meaning": "(they) brood, 3rd person plural of couver"
+        }
+      ],
+      "pronunciations": [],
+      "evidence": {
+        "E1": "partial",
+        "E2": "not_applicable",
+        "E3": "pending",
+        "notes": "Noun corroborated; verb still requires independent source."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Linguist or phonetician with professional competence in French."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Verb reading needs a second, edited source.",
+        "fr-FR only; other francophone varieties not yet considered."
+      ],
+      "research_source_ids": [
+        "SRC-004",
+        "SRC-005"
+      ]
+    },
+    {
+      "id": "G50-004",
+      "status": "candidate",
+      "orthography": "Siobhán",
+      "script": "Latn",
+      "language": "Irish",
+      "locale": "ga-IE",
+      "target_type": "personal_name",
+      "research_focus": "Orthographic and phonological correspondence (bh, slender s).",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "One collaborative source; dialect and individual scope require review."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Irish speaker with phonetics competence; dialect stated."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Dialect scope unknown.",
+        "Anglicized realization used in English contexts not yet sourced.",
+        "Individual name bearers' preferences override common readings within scope."
+      ],
+      "research_source_ids": [
+        "SRC-006"
+      ]
+    },
+    {
+      "id": "G50-005",
+      "status": "candidate",
+      "orthography": "Nguyễn",
+      "script": "Latn",
+      "language": "Vietnamese",
+      "locale": "vi-VN",
+      "target_type": "personal_name",
+      "research_focus": "Tonal and regional variation.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "Regional variants reported in one collaborative source."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Vietnamese speaker with phonetics and tone-notation competence."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Regional variants are not errors relative to each other.",
+        "English-context adaptations not covered.",
+        "Variants share one locale tag; BCP 47 has no registered regional subtags for these varieties."
+      ],
+      "research_source_ids": [
+        "SRC-007"
+      ]
+    },
+    {
+      "id": "G50-006",
+      "status": "unresolved",
+      "orthography": "华为",
+      "script": "Hans",
+      "transliteration": {
+        "text": "Huáwéi",
+        "system": "Hanyu Pinyin"
+      },
+      "language": "Mandarin Chinese",
+      "locale": "zh-Hans-CN",
+      "target_type": "brand",
+      "research_focus": "Brand pronunciation and localization.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "located_not_verified",
+        "E3": "pending",
+        "notes": "English localization sources conflict; primary source not directly verified."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Reviewer competent in Mandarin and tone notation; company's published guidance for any 'official' claim."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Unresolved source conflict for English realization.",
+        "Mandarin IPA converted, not sourced.",
+        "Brand guidance may change over time."
+      ],
+      "research_source_ids": [
+        "SRC-008",
+        "SRC-009",
+        "SRC-010"
+      ]
+    },
+    {
+      "id": "G50-007",
+      "status": "candidate",
+      "orthography": "東京",
+      "script": "Jpan",
+      "transliteration": {
+        "text": "Tōkyō",
+        "system": "Modified Hepburn"
+      },
+      "language": "Japanese",
+      "locale": "ja-JP",
+      "target_type": "place_name",
+      "research_focus": "Cross-script pronunciation; native form vs English exonym.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "Japanese and English adaptation sources located; corroboration needed."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Japanese speaker with phonetics and pitch-accent competence."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Pitch accent recorded only in notes.",
+        "Single collaborative source per form."
+      ],
+      "research_source_ids": [
+        "SRC-011",
+        "SRC-012"
+      ]
+    },
+    {
+      "id": "G50-008",
+      "status": "unresolved",
+      "orthography": "Porsche",
+      "script": "Latn",
+      "language": "German",
+      "locale": "de-DE",
+      "target_type": "brand",
+      "research_focus": "Brand pronunciation vs established English adaptations.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "located_not_verified",
+        "E3": "pending",
+        "notes": "Owner guidance located but blocked; scope of English adaptations unresolved."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Reviewer competent in German; owner's published guidance verified directly."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Primary source not directly verified.",
+        "Scope question: brand preference vs English usage."
+      ],
+      "research_source_ids": [
+        "SRC-013",
+        "SRC-014"
+      ]
+    },
+    {
+      "id": "G50-009",
+      "status": "candidate",
+      "orthography": "São Paulo",
+      "script": "Latn",
+      "language": "Portuguese",
+      "locale": "pt-BR",
+      "target_type": "place_name",
+      "research_focus": "Nasal phonology (nasal diphthong ão).",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "One collaborative source; regional scope needs corroboration."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Brazilian Portuguese speaker with phonetics competence."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Paulista regional realization not separately documented.",
+        "Single collaborative source."
+      ],
+      "research_source_ids": [
+        "SRC-015"
+      ]
+    },
+    {
+      "id": "G50-010",
+      "status": "candidate",
+      "orthography": "Łódź",
+      "script": "Latn",
+      "language": "Polish",
+      "locale": "pl-PL",
+      "target_type": "place_name",
+      "research_focus": "Cross-linguistic phonological difficulty (ł, ó, final devoicing of dź).",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "One collaborative source; official local evidence not located."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Polish speaker with phonetics competence."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "English adaptations not yet sourced."
+      ],
+      "research_source_ids": [
+        "SRC-016"
+      ]
+    },
+    {
+      "id": "G50-011",
+      "status": "candidate",
+      "orthography": "خديجة",
+      "script": "Arab",
+      "transliteration": {
+        "text": "Khadīja",
+        "system": "ALA-LC (simplified)"
+      },
+      "language": "Arabic",
+      "locale": "ar",
+      "target_type": "personal_name",
+      "research_focus": "Cross-script transliteration and ج realization.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "source_located",
+        "E2": "none",
+        "E3": "pending",
+        "notes": "Regional variation and personal preferences need review."
+      },
+      "rights": {
+        "redistribution": "unresolved",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native Arabic speaker with phonetics competence; competent in Arabic script and romanization."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "Regional variants unsourced.",
+        "Individual bearers may have their own preferences."
+      ],
+      "research_source_ids": [
+        "SRC-017",
+        "SRC-018"
+      ]
+    },
+    {
+      "id": "G50-012",
+      "status": "unresolved",
+      "orthography": "ⵜⵉⵣⵉⵔⵉ",
+      "script": "Tfng",
+      "transliteration": {
+        "text": "Tiziri",
+        "system": "Latin-script Amazigh orthography"
+      },
+      "language": "Amazigh (Berber languages)",
+      "locale": "ber",
+      "target_type": "personal_name",
+      "research_focus": "Linguistic identity and legitimate variants across Amazigh varieties.",
+      "context_dependent": false,
+      "pronunciations": [],
+      "evidence": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "notes": "No pronunciation source established."
+      },
+      "rights": {
+        "redistribution": "not_cleared",
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
+      },
+      "review": {
+        "status": "not_started",
+        "required_qualification": "Native speaker of a named Amazigh variety with phonetics competence."
+      },
+      "verification_method": "Scripted retrieval of the cited pages and comparison of transcriptions by an AI assistant (Claude) on 2026-12-01. This is not human review.",
+      "verified_on": "2026-12-01",
+      "limitations": [
+        "No pronunciation source located.",
+        "Locale 'ber' is a collective code; a specific variety must be chosen.",
+        "Retain as unresolved; omit from first release if necessary."
+      ],
+      "research_source_ids": [
+        "SRC-020"
+      ]
+    }
+  ]
+}

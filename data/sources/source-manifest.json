@@ -1,0 +1,225 @@
+{
+  "manifest_version": "1.0",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/lead",
+      "attribution": "Cambridge Dictionary, Cambridge University Press",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright, all rights reserved. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://www.merriam-webster.com/dictionary/orthoepy",
+      "attribution": "Merriam-Webster Dictionary",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright, all rights reserved. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://www.collinsdictionary.com/dictionary/english/orthoepical",
+      "attribution": "Collins English Dictionary, HarperCollins",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "blocked_403",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright, all rights reserved. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://www.cnrtl.fr/definition/couvent",
+      "attribution": "TLFi via CNRTL (ATILF, CNRS & Université de Lorraine)",
+      "source_type": "lexicographic_database",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright, all rights reserved. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://en.wiktionary.org/wiki/couvent",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://en.wiktionary.org/wiki/Siobh%C3%A1n",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://en.wiktionary.org/wiki/Nguy%E1%BB%85n",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://en.wikipedia.org/wiki/Huawei",
+      "attribution": "Wikipedia, Huawei article",
+      "source_type": "encyclopedia",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://en.wiktionary.org/wiki/Huawei",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-010",
+      "url": "https://www.androidcentral.com/how-pronounce-huawei-official-way",
+      "attribution": "Android Central (news report)",
+      "source_type": "secondary_report",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-011",
+      "url": "https://en.wiktionary.org/wiki/%E6%9D%B1%E4%BA%AC",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://en.wiktionary.org/wiki/Tokyo",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-013",
+      "url": "https://www.porsche.com/stories/culture/how-to-pronounce-porsche/",
+      "attribution": "Porsche AG, Porsche Stories",
+      "source_type": "primary_owner",
+      "accessed_on": "2026-12-01",
+      "access_result": "blocked_403",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "Publisher copyright. Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-014",
+      "url": "https://en.wiktionary.org/wiki/Porsche",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-015",
+      "url": "https://en.wiktionary.org/wiki/S%C3%A3o_Paulo",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-016",
+      "url": "https://en.wiktionary.org/wiki/%C5%81%C3%B3d%C5%BA",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-017",
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AF%D9%8A%D8%AC%D8%A9",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-018",
+      "url": "https://en.wiktionary.org/wiki/Khadija",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-019",
+      "url": "https://en.wiktionary.org/wiki/lead",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Reuse rights require separate assessment.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-020",
+      "url": "https://en.wikipedia.org/wiki/Ayyur_(mythology)",
+      "attribution": "Wikipedia, Ayyur (mythology) article",
+      "source_type": "encyclopedia",
+      "accessed_on": "2026-12-01",
+      "access_result": "located_via_search_index",
+      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "terms": "CC BY-SA 4.0. Reuse rights require separate assessment.",
+      "redistributed": false
+    }
+  ]
+}
