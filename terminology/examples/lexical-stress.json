@@ -7,16 +7,15 @@
     "lexical_stress_error"
   ],
   "locale": "en-US",
-  "target": "orthoepical",
-  "context": "Orthoepical errors can occur in fluent speech.",
+  "target": "photograph",
+  "context": "The photograph is clear.",
   "accepted_ipa": [
-    "ˌɔɹθəˈwɛpɪkəl",
-    "ˌɔɹθoʊˈɛpɪkəl"
+    "ˈfoʊtəɡræf"
   ],
-  "observed_ipa": "ɔɹˈθoʊəpɪkəl",
+  "observed_ipa": "foʊˈtəɡræf",
   "reference": {
     "basis": "illustrative",
-    "source": "Constructed pedagogical example; not an observed model output. Accepted forms follow research candidate G50-001, which is not yet reviewed.",
+    "source": "Constructed pedagogical stress contrast; not an observed model output or reviewed dataset entry.",
     "scope": "General American English"
   },
   "assessment": "illustrative"
