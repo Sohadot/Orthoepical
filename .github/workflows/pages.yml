@@ -1,0 +1,46 @@
+name: Static site assurance and Pages
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orthoepical-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install rasterizer and fonts
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-dejavu-core
+      - name: Build and verify public artifact
+        run: |
+          python3 scripts/build.py
+          python3 scripts/check_site.py
+          node --check site/assets/chamber.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-site
+          path: dist/
+          include-hidden-files: true
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy public artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
