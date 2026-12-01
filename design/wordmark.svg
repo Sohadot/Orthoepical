@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="120" viewBox="0 0 470 120" role="img" aria-labelledby="t">
+<title id="t">Orthoepical</title>
+<!-- Orthoepical wordmark v1.1 source. Visual segmentation Ortho + epical is a brand device, not etymology.
+     Display tier (rendered >= 24px): epical #947039 (4.02:1 on ivory). Small tier: use #795321. -->
+<rect width="470" height="120" fill="#f5f1e8"/>
+<text x="24" y="80" font-family="Georgia,'DejaVu Serif',serif" font-size="72" letter-spacing="-2.5"><tspan fill="#193d36">Ortho</tspan><tspan fill="#947039">epical</tspan></text>
+</svg>
