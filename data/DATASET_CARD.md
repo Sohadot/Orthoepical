@@ -38,19 +38,19 @@ A small, evidence-backed pronunciation reference for checking Voice AI output ag
 English, French, Irish, Vietnamese, Mandarin Chinese, Japanese, German, Brazilian Portuguese, Polish, Arabic and Amazigh. Scripts: Latin, Han (simplified), Japanese, Arabic, Tifinagh. Target types: homographs, lexical stress, personal names, place names, brands. Twelve cases cannot represent the world's languages, and no representativeness is claimed.
 
 ## Record selection
-Cases are chosen for linguistic challenge (context, stress, tone, nasality, cross-script mapping, identity), evidence quality and reuse rights, not geography. Candidates that cannot meet the evidence or rights standard are replaced rather than accepted at a lower standard.
+Cases are chosen for linguistic challenge (context, stress, tone, nasality, cross-script mapping, identity), evidence quality and reuse rights, not geography. Candidates that cannot meet the evidence or rights standard remain unresolved or are omitted rather than accepted at a lower standard.
 
 ## Provenance
-Every pronunciation cites source IDs in `data/sources/source-manifest.json` (URL, attribution, source type, access date, access result, terms). Sources are used for verification; dictionary text and audio are not copied.
+Candidate source leads cite source IDs in `data/sources/source-manifest.json` (URL, attribution, source type, access date, access result, terms). The public inventory contains no pending pronunciation transcriptions; source material stays outside the public repository until rights are cleared.
 
 ## Review method
 Evidence attributes E1 (source-verified), E2 (primary-source verified) and E3 (independently reviewed) as defined in `methodology/evidence-acceptance.md`. Acceptance requires E3 by a qualified, independent reviewer, plus E1 or E2 and cleared rights. The v0.1 source checks were scripted retrieval by an AI assistant and are **not** human review.
 
 ## Licensing
-Release-specific, decided from verified source rights at release time (see `LICENSING.md`). Not yet determined. The schemas are proposed for MIT. No license currently applies to candidate data.
+Release-specific, decided from verified source rights at release time (see `LICENSING.md`). Not yet determined. The schemas are proposed for MIT. No open license is granted for the public research inventory; third-party rights remain with their holders.
 
 ## Technical formats
-Generated deterministically by `scripts/export_dataset.py`: JSON, JSONL, CSV; W3C PLS 1.0 per locale (context-independent native forms only); W3C SSML 1.1 examples per context for homographs. Test exports validate against the W3C XSDs. **No speech engine has been tested**, so no engine compatibility is claimed.
+Generated deterministically by `scripts/export_dataset.py`: JSON, JSONL, CSV; W3C PLS 1.0 per locale (context-independent native forms only); W3C SSML 1.1 examples per context for homographs. Software test exports use synthetic fixtures; W3C XSD validation is performed in CI. **No speech engine has been tested**, so no engine compatibility is claimed.
 
 ## Limitations
 - Most candidates rely on a single collaborative source so far.
