@@ -1,7 +1,7 @@
 # Global-50 — evidence acceptance policy
-Version 1.1 | 2026-12-01 | Sprint 02B. Supersedes v1.0 without weakening any v1.0 rule.
+Version 1.2 | 2026-12-01 | Sprint 02B. Supersedes v1.1 without weakening the acceptance gate.
 
-Status: **no accepted records.** Global Reference Seed v0.1 holds research candidates only (`data/candidates/global-seed-candidates.json`). Accepted records live only in `data/reference/global-seed.json`.
+Status: **no accepted records.** Global Reference Seed v0.1 holds research candidates only (`data/candidates/global-seed-candidates.json`). Accepted records live only in `data/reference/global-seed.json`. The public research inventory retains candidate metadata and source links, not uncleared transcriptions. A public GitHub branch is public even when excluded from Pages. Keep uncleared third-party material outside public repositories; do not restore it without a documented rights decision. Software tests use original synthetic fixtures, not candidate transcriptions.
 
 ## 1. Record content
 Each case requires: stable record ID; original orthographic form; transliteration where the script is not Latin; language name; BCP 47 locale; target type; relevant linguistic context; accepted pronunciation set in IPA with transcription type (phonemic `/…/` or phonetic `[…]`); legitimate variants, each with its scope (locale, region, register, or explicitly stated personal preference); source IDs from `data/sources/source-manifest.json`; verification date; pronunciation scope; redistribution rights decision; review status with reviewer role and qualification; known limitations.
@@ -38,7 +38,7 @@ A reviewer discloses name or pseudonymous handle (published only with consent), 
 4. Context-dependent forms carry their context and are never exported as unconditional overrides.
 5. No unresolved source conflict.
 
-Missing, insufficient or conflicting evidence keeps the record in `candidate` or `unresolved`. A candidate that cannot meet the gate is replaced rather than accepted at a lower standard. If fewer cases are verified than targeted, the actual count is released under an accurate name.
+Missing, insufficient or conflicting evidence keeps the record in `candidate` or `unresolved`. A candidate that cannot meet the gate remains unresolved or is omitted from a release rather than accepted at a lower standard. If fewer cases are verified than targeted, the actual count is released under an accurate name.
 
 ## 5. Rights
 Sources are cited by URL and used for verification. Dictionary text and audio are not copied. Short IPA transcriptions authored or confirmed by the reviewer are the redistributed content; where a transcription is taken from a CC BY-SA source, ShareAlike applicability must be decided before release. Every release states its own license (see `LICENSING.md`).
