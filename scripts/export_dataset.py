@@ -3,7 +3,7 @@
 
 Release mode (default) exports ONLY accepted records from data/reference/ and
 refuses to write anything when none exist. Test mode (--test) renders the
-research candidates into a temporary directory so the PLS/SSML generators can
+original synthetic fixtures into a temporary directory so the PLS/SSML generators can
 be validated; test output is never written into data/exports/.
 
 Outputs per release: records.json, records.jsonl, records.csv,
@@ -23,12 +23,44 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "data/reference/global-seed.json"
-CANDIDATES = ROOT / "data/candidates/global-seed-candidates.json"
+
 PLS_NS = "http://www.w3.org/2005/01/pronunciation-lexicon"
 SSML_NS = "http://www.w3.org/2001/10/synthesis"
 CSV_FIELDS = ["id", "orthography", "language", "locale", "target_type", "context_id",
               "context", "ipa", "transcription", "pron_locale", "scope", "basis",
               "source_ids", "E1", "E2", "E3", "status", "license"]
+
+
+def test_collection():
+    """Constructed software-only fixtures; never reference evidence."""
+    def rec(id_, word, locale, pronunciations, contexts=None):
+        return {"id": id_, "orthography": word, "language": "Synthetic fixture",
+                "locale": locale, "target_type": "homograph" if contexts else "common_word",
+                "context_dependent": bool(contexts), "contexts": contexts or [],
+                "pronunciations": pronunciations, "status": "synthetic_fixture",
+                "evidence": {"E1": "none", "E2": "none", "E3": "none"},
+                "rights": {"redistribution": "unresolved"}}
+    def pron(ipa, context=None, locale=None, basis="standard_reference"):
+        p = {"ipa": ipa, "transcription": "phonemic", "scope": "Synthetic software fixture",
+             "basis": basis, "source_ids": []}
+        if context:
+            p["context_id"] = context
+        if locale:
+            p["locale"] = locale
+        return p
+    return {"collection": "Synthetic exporter fixtures", "status": "test_only",
+            "license": None, "records": [
+        rec("TEST-001", "mavik", "en-US", [pron("mavik")]),
+        rec("TEST-002", "nuvak", "fr-FR", [pron("nyvak")]),
+        rec("TEST-003", "文字例", "ja-JP", [pron("mona")]),
+        rec("TEST-004", "lead", "en-US", [pron("liːd", "c1", basis="contextual_reading"),
+            pron("lɛd", "c2", basis="contextual_reading")],
+            [{"id": "c1", "text": "Lead the team.", "meaning": "guide"},
+             {"id": "c2", "text": "Lead is a metal.", "meaning": "metal"}]),
+        rec("TEST-005", "varik", "en-US", [pron("varik", basis="regional_variant"),
+            pron("verik", basis="regional_variant")]),
+        rec("TEST-006", "lomik", "en-US", [pron("lomik"), pron("lumik", locale="en-GB")])
+    ]}
 
 
 def dumps(obj):
@@ -133,12 +165,15 @@ def write(files, outdir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--test", metavar="OUTDIR", help="render candidates into OUTDIR for validation only")
+    ap.add_argument("--test", metavar="OUTDIR", help="render synthetic fixtures outside repository for validation only")
     args = ap.parse_args()
     if args.test:
-        data = json.loads(CANDIDATES.read_text(encoding="utf-8"))
-        write(render(data["records"], {k: v for k, v in data.items() if k != "records"}), Path(args.test))
-        print(f"Test exports written to {args.test} (candidates; not a release)")
+        out = Path(args.test).resolve()
+        if out == ROOT or ROOT in out.parents:
+            sys.exit("Test exports must be outside the repository")
+        data = test_collection()
+        write(render(data["records"], {k: v for k, v in data.items() if k != "records"}), out)
+        print(f"Test exports written to {out} (synthetic fixtures; not a release)")
         return
     data = json.loads(REFERENCE.read_text(encoding="utf-8"))
     accepted = [r for r in data["records"] if r["status"] == "accepted"]
@@ -147,6 +182,12 @@ def main():
         return
     if len(accepted) != len(data["records"]):
         sys.exit("Reference file contains non-accepted records")
+    import jsonschema
+    schema = json.loads((ROOT / "data/schemas/pronunciation-reference.schema.json").read_text(encoding="utf-8"))
+    if data.get("status") != "released" or not data.get("license"):
+        sys.exit("Collection status and release license must be explicit")
+    for record in accepted:
+        jsonschema.Draft202012Validator(schema).validate(record)
     out = ROOT / "data/exports" / data["version"]
     write(render(accepted, {k: v for k, v in data.items() if k != "records"}), out)
     print(f"Released {len(accepted)} records to {out}")
