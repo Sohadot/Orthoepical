@@ -57,10 +57,12 @@ def pls_documents(records):
     for r in records:
         if r["context_dependent"]:
             continue
-        for p in r["pronunciations"]:
+        native = [p for p in r["pronunciations"] if p["basis"] != "exonym_adaptation"]
+        locs = [p.get("locale", r["locale"]) for p in native]
+        if any(locs.count(l) > 1 for l in locs if l) and any(p["basis"] == "regional_variant" for p in native):
+            continue  # several regional variants share one tag: PLS would silently prefer the first
+        for p in native:  # exonyms use a different grapheme, so they are excluded
             loc = p.get("locale", r["locale"])
-            if loc != r["locale"] or p["basis"] == "exonym_adaptation":
-                continue  # grapheme is only valid in the record's own language
             by_locale.setdefault(loc, {}).setdefault(r["orthography"], [])
             if p["ipa"] not in by_locale[loc][r["orthography"]]:
                 by_locale[loc][r["orthography"]].append(p["ipa"])

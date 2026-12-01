@@ -18,7 +18,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "record_kind": {
       "enum": [
@@ -104,6 +107,46 @@
     "observation_evidence": {
       "type": "string",
       "minLength": 1
+    },
+    "parent_category": {
+      "const": "pronunciation_error",
+      "description": "The established general category this record specializes. Lets pipelines that only know pronunciation_error aggregate OE-001 records."
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "description": "Speech system that produced the observed output (observations only).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "input_text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact text sent to the system, if different from context."
+    },
+    "observed_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "reference_record": {
+      "type": "string",
+      "pattern": "^G50-\\d{3}$",
+      "description": "ID of an accepted Orthoepical reference record, when one applies."
     }
   },
   "allOf": [
@@ -161,6 +204,33 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_kind": {
+            "const": "illustrative"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "system"
+              ]
+            },
+            {
+              "required": [
+                "observed_on"
+              ]
+            }
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "$id": "https://orthoepical.com/schemas/error-record-1.1.json",
+  "description": "Proposed reporting record for OE-001. orthoepical_error is a specialization of the general category pronunciation_error. v1.1 adds optional interoperability fields; every v1.0 record remains valid."
 }

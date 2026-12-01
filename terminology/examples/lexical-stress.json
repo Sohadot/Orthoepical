@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.1",
+  "record_kind": "illustrative",
+  "error_type": "orthoepical_error",
+  "parent_category": "pronunciation_error",
+  "subtypes": [
+    "lexical_stress_error"
+  ],
+  "locale": "en-US",
+  "target": "orthoepical",
+  "context": "Orthoepical errors can occur in fluent speech.",
+  "accepted_ipa": [
+    "ˌɔɹθəˈwɛpɪkəl",
+    "ˌɔɹθoʊˈɛpɪkəl"
+  ],
+  "observed_ipa": "ɔɹˈθoʊəpɪkəl",
+  "reference": {
+    "basis": "illustrative",
+    "source": "Constructed pedagogical example; not an observed model output. Accepted forms follow research candidate G50-001, which is not yet reviewed.",
+    "scope": "General American English"
+  },
+  "assessment": "illustrative"
+}

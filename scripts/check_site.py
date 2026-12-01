@@ -113,6 +113,10 @@ def main():
         assert (ROOT/"LICENSES/CC-BY-4.0.txt").is_file() and (ROOT/"LICENSES/MIT.txt").is_file()
     else:
         assert manifest["status"] == "proposed" and not (ROOT/"LICENSES").exists()
+    # Public reporting example must equal the schema-validated example file.
+    m = re.search(r'<code id="example-record">(.*?)</code>', target("/orthoepical-error/").read_text(encoding="utf-8"), re.S)
+    import html as _h
+    assert json.loads(_h.unescape(m.group(1))) == json.loads((ROOT/"terminology/examples/contextual-mismatch.json").read_text(encoding="utf-8"))
     print("PASS: four routes, links, canonical URLs, metadata, term consistency, PNG, sitemap, publication boundary, wordmark, acquisition, licensing boundary")
 
 if __name__ == "__main__":
