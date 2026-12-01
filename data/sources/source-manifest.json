@@ -1,0 +1,225 @@
+{
+  "manifest_version": "1.0",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/lead",
+      "attribution": "Cambridge Dictionary, Cambridge University Press",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Verb lead /liːd/; noun lead (metal) /led/.",
+      "terms": "Publisher copyright, all rights reserved. Cited by URL for verification; no text or audio copied.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://www.merriam-webster.com/dictionary/orthoepy",
+      "attribution": "Merriam-Webster Dictionary",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "orthoepy ˈȯr-thə-ˌwe-pē, ȯr-ˈthō-ə-pē; run-on orthoepic ˌȯr-thə-ˈwe-pik; orthoepically ˌȯr-thə-ˈwe-pi-k(ə-)lē. No separate respelling shown for orthoepical.",
+      "terms": "Publisher copyright, all rights reserved. Cited by URL for verification; no text or audio copied.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://www.collinsdictionary.com/dictionary/english/orthoepical",
+      "attribution": "Collins English Dictionary, HarperCollins",
+      "source_type": "edited_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "blocked_403",
+      "content_checked": "Entry exists (cited in Sprint 01); automated retrieval refused with HTTP 403 on 2026-12-01, so pronunciation not re-checked.",
+      "terms": "Publisher copyright, all rights reserved. Cited by URL for verification; no text or audio copied.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://www.cnrtl.fr/definition/couvent",
+      "attribution": "TLFi via CNRTL (ATILF, CNRS & Université de Lorraine)",
+      "source_type": "lexicographic_database",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Prononciation et orthographe: [kuvɑ̃] (noun).",
+      "terms": "Publisher copyright, all rights reserved. Cited by URL for verification; no text or audio copied.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://en.wiktionary.org/wiki/couvent",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "French noun /ku.vɑ̃/; verb form (3rd pl. of couver) /kuv/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://en.wiktionary.org/wiki/Siobh%C3%A1n",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Irish /ˈʃʊwaːn̪ˠ/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://en.wiktionary.org/wiki/Nguy%E1%BB%85n",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Hà Nội [ŋwiən˦ˀ˥]; Huế [ŋwiəŋ˧˨]; Saigon [ŋwiəŋ˨˩˦].",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://en.wikipedia.org/wiki/Huawei",
+      "attribution": "Wikipedia, Huawei article",
+      "source_type": "encyclopedia",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Simplified 华为; pinyin Huáwéi (IPAc-cmn tones 2, 2); reports a company campaign on English pronunciation.",
+      "terms": "CC BY-SA 4.0. Cited by URL only.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://en.wiktionary.org/wiki/Huawei",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "English /ˈhwɑː.weɪ/; /ˈwɑː.weɪ/ labelled 'proscribed' by Wiktionary editors; German /ˈhuːavaɪ/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-010",
+      "url": "https://www.androidcentral.com/how-pronounce-huawei-official-way",
+      "attribution": "Android Central (news report)",
+      "source_type": "secondary_report",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Reports a Huawei video giving the official English pronunciation as 'WAH-WAY'. The video itself was not accessed.",
+      "terms": "Publisher copyright. Cited by URL only.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-011",
+      "url": "https://en.wiktionary.org/wiki/%E6%9D%B1%E4%BA%AC",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Japanese とうきょう /toːkʲoː/, pitch accent type 0 (heiban).",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://en.wiktionary.org/wiki/Tokyo",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "English GA /ˈtoʊ.ki.oʊ/, /ˈtoʊk.joʊ/; RP /ˈtəʊ.ki.əʊ/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-013",
+      "url": "https://www.porsche.com/stories/culture/how-to-pronounce-porsche/",
+      "attribution": "Porsche AG, Porsche Stories",
+      "source_type": "primary_owner",
+      "accessed_on": "2026-12-01",
+      "access_result": "blocked_403",
+      "content_checked": "Direct retrieval refused (HTTP 403). Search-index summary indicates two syllables with a final 'uh' and the German pronunciation as correct. Not verified directly.",
+      "terms": "Publisher copyright. Cited by URL only.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-014",
+      "url": "https://en.wiktionary.org/wiki/Porsche",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "German [ˈpɔʁʃə] (Germany), [ˈpɔɐ̯ʃɛ] (Austria), [ˈpɔrʃɛ] (Switzerland); English RP /ˈpɔːʃ/, /ˈpɔː.ʃə/, /ˈpɔː.ʃi/; GA /ˈpɔɹʃ/, /ˈpɔɹ.ʃə/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-015",
+      "url": "https://en.wiktionary.org/wiki/S%C3%A3o_Paulo",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Portuguese (Brazil) /ˈsɐ̃w̃ ˈpaw.lu/ [ˈsɐ̃ʊ̯̃ ˈpaʊ̯.lu]; English /ˌsaʊ ˈpaʊ.loʊ/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-016",
+      "url": "https://en.wiktionary.org/wiki/%C5%81%C3%B3d%C5%BA",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Polish /ˈwut͡ɕ/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-017",
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AF%D9%8A%D8%AC%D8%A9",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Arabic خَدِيجَة /xa.diː.d͡ʒa/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-018",
+      "url": "https://en.wiktionary.org/wiki/Khadija",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "English /xəˈdiːd͡ʒə/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-019",
+      "url": "https://en.wiktionary.org/wiki/lead",
+      "attribution": "Wiktionary (English edition), collaborative dictionary",
+      "source_type": "collaborative_dictionary",
+      "accessed_on": "2026-12-01",
+      "access_result": "retrieved",
+      "content_checked": "Noun (metal) /lɛd/ (RP, GA, CA); verb /liːd/.",
+      "terms": "CC BY-SA 4.0 (and GFDL). Cited by URL; only short IPA strings recorded with attribution; ShareAlike applicability undecided.",
+      "redistributed": false
+    },
+    {
+      "id": "SRC-020",
+      "url": "https://en.wikipedia.org/wiki/Ayyur_(mythology)",
+      "attribution": "Wikipedia, Ayyur (mythology) article",
+      "source_type": "encyclopedia",
+      "accessed_on": "2026-12-01",
+      "access_result": "located_via_search_index",
+      "content_checked": "Search summary: lists tiziri as 'moonlight' in several Berber varieties. No pronunciation given. Not retrieved directly.",
+      "terms": "CC BY-SA 4.0. Cited by URL only.",
+      "redistributed": false
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Deterministic exports of the Orthoepical Global Reference Seed.
+
+Release mode (default) exports ONLY accepted records from data/reference/ and
+refuses to write anything when none exist. Test mode (--test) renders the
+research candidates into a temporary directory so the PLS/SSML generators can
+be validated; test output is never written into data/exports/.
+
+Outputs per release: records.json, records.jsonl, records.csv,
+pls/<locale>.pls (context-independent pronunciations only, one language per
+document as required by W3C PLS 1.0) and ssml/<id>-<context>.ssml (one SSML 1.1
+example per context for context-dependent records). No timestamps, sorted keys,
+LF line endings: identical input gives byte-identical output.
+"""
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+import argparse
+import csv
+import io
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = ROOT / "data/reference/global-seed.json"
+CANDIDATES = ROOT / "data/candidates/global-seed-candidates.json"
+PLS_NS = "http://www.w3.org/2005/01/pronunciation-lexicon"
+SSML_NS = "http://www.w3.org/2001/10/synthesis"
+CSV_FIELDS = ["id", "orthography", "language", "locale", "target_type", "context_id",
+              "context", "ipa", "transcription", "pron_locale", "scope", "basis",
+              "source_ids", "E1", "E2", "E3", "status", "license"]
+
+
+def dumps(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def rows(records, license_id):
+    for r in records:
+        ctx = {c["id"]: c["text"] for c in r.get("contexts", [])}
+        for p in r["pronunciations"]:
+            yield {
+                "id": r["id"], "orthography": r["orthography"], "language": r["language"],
+                "locale": r["locale"], "target_type": r["target_type"],
+                "context_id": p.get("context_id", ""), "context": ctx.get(p.get("context_id"), ""),
+                "ipa": p["ipa"], "transcription": p["transcription"],
+                "pron_locale": p.get("locale", r["locale"]), "scope": p["scope"], "basis": p["basis"],
+                "source_ids": ";".join(p["source_ids"]),
+                "E1": r["evidence"]["E1"], "E2": r["evidence"]["E2"], "E3": r["evidence"]["E3"],
+                "status": r["status"], "license": r["rights"].get("license", license_id or ""),
+            }
+
+
+def pls_documents(records):
+    """One lexicon per locale; contextual readings are excluded by design."""
+    by_locale = {}
+    for r in records:
+        if r["context_dependent"]:
+            continue
+        for p in r["pronunciations"]:
+            loc = p.get("locale", r["locale"])
+            if loc != r["locale"] or p["basis"] == "exonym_adaptation":
+                continue  # grapheme is only valid in the record's own language
+            by_locale.setdefault(loc, {}).setdefault(r["orthography"], [])
+            if p["ipa"] not in by_locale[loc][r["orthography"]]:
+                by_locale[loc][r["orthography"]].append(p["ipa"])
+    docs = {}
+    for loc in sorted(by_locale):
+        out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               f'<lexicon version="1.0" xmlns="{PLS_NS}" alphabet="ipa" xml:lang={quoteattr(loc)}>']
+        for graph in sorted(by_locale[loc]):
+            out.append("  <lexeme>")
+            out.append(f"    <grapheme>{escape(graph)}</grapheme>")
+            for ipa in by_locale[loc][graph]:  # first phoneme is the preferred one (PLS 4.6)
+                out.append(f"    <phoneme>{escape(ipa)}</phoneme>")
+            out.append("  </lexeme>")
+        out.append("</lexicon>")
+        docs[loc] = "\n".join(out) + "\n"
+    return docs
+
+
+def ssml_documents(records):
+    docs = {}
+    for r in records:
+        if not r["context_dependent"]:
+            continue
+        for c in r["contexts"]:
+            prons = [p for p in r["pronunciations"] if p.get("context_id") == c["id"]]
+            if not prons:
+                continue
+            m = re.search(re.escape(r["orthography"]), c["text"], flags=re.IGNORECASE)
+            if not m:
+                raise SystemExit(f"{r['id']}: context {c['id']} does not contain {r['orthography']!r}")
+            text = c["text"]
+            body = (escape(text[:m.start()]) +
+                    f'<phoneme alphabet="ipa" ph={quoteattr(prons[0]["ipa"])}>{escape(m.group(0))}</phoneme>' +
+                    escape(text[m.end():]))
+            docs[f"{r['id']}-{c['id']}"] = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                f'<speak version="1.1" xmlns="{SSML_NS}" xml:lang={quoteattr(r["locale"])}>'
+                f"{body}</speak>\n")
+    return docs
+
+
+def render(records, collection):
+    records = sorted(records, key=lambda r: r["id"])
+    lic = collection.get("license")
+    files = {
+        "records.json": dumps({k: v for k, v in collection.items() if k != "records"} | {"records": records}),
+        "records.jsonl": "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records),
+    }
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=CSV_FIELDS, lineterminator="\n")
+    w.writeheader()
+    for row in rows(records, lic):
+        w.writerow(row)
+    files["records.csv"] = buf.getvalue()
+    for loc, doc in pls_documents(records).items():
+        files[f"pls/{loc}.pls"] = doc
+    for name, doc in ssml_documents(records).items():
+        files[f"ssml/{name}.ssml"] = doc
+    return files
+
+
+def write(files, outdir):
+    for rel, content in files.items():
+        p = outdir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(content.encode("utf-8"))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test", metavar="OUTDIR", help="render candidates into OUTDIR for validation only")
+    args = ap.parse_args()
+    if args.test:
+        data = json.loads(CANDIDATES.read_text(encoding="utf-8"))
+        write(render(data["records"], {k: v for k, v in data.items() if k != "records"}), Path(args.test))
+        print(f"Test exports written to {args.test} (candidates; not a release)")
+        return
+    data = json.loads(REFERENCE.read_text(encoding="utf-8"))
+    accepted = [r for r in data["records"] if r["status"] == "accepted"]
+    if not accepted:
+        print("No accepted records: nothing released, data/exports/ left unchanged.")
+        return
+    if len(accepted) != len(data["records"]):
+        sys.exit("Reference file contains non-accepted records")
+    out = ROOT / "data/exports" / data["version"]
+    write(render(accepted, {k: v for k, v in data.items() if k != "records"}), out)
+    print(f"Released {len(accepted)} records to {out}")
+
+
+if __name__ == "__main__":
+    main()
