@@ -2,7 +2,7 @@
   "collection": "Orthoepical Global Reference Seed",
   "version": "0.1.0",
   "status": "research_candidates_not_for_release",
-  "notice": "Research candidates. Not verified dataset records, not reviewed, not licensed for redistribution. See methodology/evidence-acceptance.md.",
+  "notice": "Public research inventory only: source leads and status, no pending transcriptions; no accepted or licensed dataset records.",
   "records": [
     {
       "id": "G50-001",
@@ -14,35 +14,16 @@
       "target_type": "common_word",
       "research_focus": "Lexical stress and self-reference: the asset's own name.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ˌɔɹθəˈwɛpɪkəl",
-          "transcription": "phonemic",
-          "scope": "General American; inferred from M-W respelling of orthoepic (ˌȯr-thə-ˈwe-pik) plus -al.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-002"
-          ]
-        },
-        {
-          "ipa": "ˌɔɹθoʊˈɛpɪkəl",
-          "transcription": "phonemic",
-          "scope": "General American, hiatus variant; inferred, consistent with M-W ȯr-ˈthō-ə-pē pattern for orthoepy.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-002"
-          ]
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "partial",
         "E2": "not_applicable",
         "E3": "pending",
-        "notes": "Primary stress on -ep- is attested for related forms orthoepic/orthoepically. No retrieved source gives orthoepical itself; Collins entry blocked (403). IPA converted from M-W respelling by the compiler."
+        "notes": "Related forms located; exact headword requires direct verification."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "IPA authored by compiler from a respelling; no third-party text copied."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -54,6 +35,10 @@
         "Pronunciation of orthoepical inferred from related forms.",
         "RP forms not yet sourced.",
         "Self-referential to the asset name: requires an independent reviewer with no Sohadot affiliation."
+      ],
+      "research_source_ids": [
+        "SRC-002",
+        "SRC-003"
       ]
     },
     {
@@ -78,39 +63,16 @@
           "meaning": "the chemical element (noun)"
         }
       ],
-      "pronunciations": [
-        {
-          "ipa": "liːd",
-          "transcription": "phonemic",
-          "scope": "Verb 'to guide'.",
-          "basis": "contextual_reading",
-          "source_ids": [
-            "SRC-001",
-            "SRC-019"
-          ],
-          "context_id": "c1"
-        },
-        {
-          "ipa": "lɛd",
-          "transcription": "phonemic",
-          "scope": "Noun, the metal. Cambridge transcribes the same vowel as /e/.",
-          "basis": "contextual_reading",
-          "source_ids": [
-            "SRC-001",
-            "SRC-019"
-          ],
-          "context_id": "c2"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "verified",
         "E2": "not_applicable",
         "E3": "pending",
-        "notes": "Cambridge (edited dictionary) confirms both readings; Wiktionary corroborates."
+        "notes": "Both contextual readings previously checked; reconfirm when preparing rights-cleared transcription."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -120,7 +82,11 @@
       "verified_on": "2026-12-01",
       "limitations": [
         "Context sentences are constructed by the compiler.",
-        "Other senses (e.g. 'lead' in electronics, /liːd/) not covered."
+        "Other senses (e.g. 'lead' in electronics) not covered."
+      ],
+      "research_source_ids": [
+        "SRC-001",
+        "SRC-019"
       ]
     },
     {
@@ -145,38 +111,16 @@
           "meaning": "(they) brood, 3rd person plural of couver"
         }
       ],
-      "pronunciations": [
-        {
-          "ipa": "ku.vɑ̃",
-          "transcription": "phonemic",
-          "scope": "Noun 'convent'.",
-          "basis": "contextual_reading",
-          "source_ids": [
-            "SRC-004",
-            "SRC-005"
-          ],
-          "context_id": "c1"
-        },
-        {
-          "ipa": "kuv",
-          "transcription": "phonemic",
-          "scope": "Verb form; final -ent is silent.",
-          "basis": "contextual_reading",
-          "source_ids": [
-            "SRC-005"
-          ],
-          "context_id": "c2"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "partial",
         "E2": "not_applicable",
         "E3": "pending",
-        "notes": "Noun verified in TLFi/CNRTL and Wiktionary. Verb form supported only by Wiktionary so far."
+        "notes": "Noun corroborated; verb still requires independent source."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -187,6 +131,10 @@
       "limitations": [
         "Verb reading needs a second, edited source.",
         "fr-FR only; other francophone varieties not yet considered."
+      ],
+      "research_source_ids": [
+        "SRC-004",
+        "SRC-005"
       ]
     },
     {
@@ -199,26 +147,16 @@
       "target_type": "personal_name",
       "research_focus": "Orthographic and phonological correspondence (bh, slender s).",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ˈʃʊwaːn̪ˠ",
-          "transcription": "phonemic",
-          "scope": "Irish; dialect not specified by source.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-006"
-          ]
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "Single collaborative source. Irish dialects differ; individual bearers may prefer other realizations."
+        "notes": "One collaborative source; dialect and individual scope require review."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -230,6 +168,9 @@
         "Dialect scope unknown.",
         "Anglicized realization used in English contexts not yet sourced.",
         "Individual name bearers' preferences override common readings within scope."
+      ],
+      "research_source_ids": [
+        "SRC-006"
       ]
     },
     {
@@ -242,47 +183,16 @@
       "target_type": "personal_name",
       "research_focus": "Tonal and regional variation.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ŋwiən˦ˀ˥",
-          "transcription": "phonetic",
-          "scope": "Hà Nội (Northern).",
-          "basis": "regional_variant",
-          "source_ids": [
-            "SRC-007"
-          ],
-          "locale": "vi-VN"
-        },
-        {
-          "ipa": "ŋwiəŋ˧˨",
-          "transcription": "phonetic",
-          "scope": "Huế (Central).",
-          "basis": "regional_variant",
-          "source_ids": [
-            "SRC-007"
-          ],
-          "locale": "vi-VN"
-        },
-        {
-          "ipa": "ŋwiəŋ˨˩˦",
-          "transcription": "phonetic",
-          "scope": "Saigon (Southern).",
-          "basis": "regional_variant",
-          "source_ids": [
-            "SRC-007"
-          ],
-          "locale": "vi-VN"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "Three regional realizations, all legitimate. Single collaborative source."
+        "notes": "Regional variants reported in one collaborative source."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -294,6 +204,9 @@
         "Regional variants are not errors relative to each other.",
         "English-context adaptations not covered.",
         "Variants share one locale tag; BCP 47 has no registered regional subtags for these varieties."
+      ],
+      "research_source_ids": [
+        "SRC-007"
       ]
     },
     {
@@ -310,47 +223,16 @@
       "target_type": "brand",
       "research_focus": "Brand pronunciation and localization.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "xwa˧˥ weɪ˧˥",
-          "transcription": "phonemic",
-          "scope": "Standard Mandarin. IPA converted from pinyin Huáwéi by the compiler.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-008"
-          ]
-        },
-        {
-          "ipa": "ˈwɑː.weɪ",
-          "transcription": "phonemic",
-          "scope": "English; promoted by the company according to a secondary report.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-009",
-            "SRC-010"
-          ],
-          "locale": "en-US"
-        },
-        {
-          "ipa": "ˈhwɑː.weɪ",
-          "transcription": "phonemic",
-          "scope": "English; listed by Wiktionary.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-009"
-          ],
-          "locale": "en-US"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "located_not_verified",
         "E3": "pending",
-        "notes": "Source conflict: Wiktionary labels /ˈwɑː.weɪ/ 'proscribed' while a news report says the company promotes 'WAH-WAY'. The company's own material was not accessed."
+        "notes": "English localization sources conflict; primary source not directly verified."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -362,6 +244,11 @@
         "Unresolved source conflict for English realization.",
         "Mandarin IPA converted, not sourced.",
         "Brand guidance may change over time."
+      ],
+      "research_source_ids": [
+        "SRC-008",
+        "SRC-009",
+        "SRC-010"
       ]
     },
     {
@@ -378,46 +265,16 @@
       "target_type": "place_name",
       "research_focus": "Cross-script pronunciation; native form vs English exonym.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "toːkʲoː",
-          "transcription": "phonemic",
-          "scope": "Standard Japanese; pitch accent type 0 (heiban), not encoded in IPA here.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-011"
-          ]
-        },
-        {
-          "ipa": "ˈtoʊ.ki.oʊ",
-          "transcription": "phonemic",
-          "scope": "English exonym 'Tokyo', General American.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-012"
-          ],
-          "locale": "en-US"
-        },
-        {
-          "ipa": "ˈtoʊk.joʊ",
-          "transcription": "phonemic",
-          "scope": "English exonym 'Tokyo', General American.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-012"
-          ],
-          "locale": "en-US"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "English adaptations are legitimate exonym pronunciations, not errors."
+        "notes": "Japanese and English adaptation sources located; corroboration needed."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -428,6 +285,10 @@
       "limitations": [
         "Pitch accent recorded only in notes.",
         "Single collaborative source per form."
+      ],
+      "research_source_ids": [
+        "SRC-011",
+        "SRC-012"
       ]
     },
     {
@@ -440,57 +301,16 @@
       "target_type": "brand",
       "research_focus": "Brand pronunciation vs established English adaptations.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ˈpɔʁʃə",
-          "transcription": "phonetic",
-          "scope": "Germany.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-014"
-          ]
-        },
-        {
-          "ipa": "ˈpɔɐ̯ʃɛ",
-          "transcription": "phonetic",
-          "scope": "Austria.",
-          "basis": "regional_variant",
-          "source_ids": [
-            "SRC-014"
-          ],
-          "locale": "de-AT"
-        },
-        {
-          "ipa": "ˈpɔrʃɛ",
-          "transcription": "phonetic",
-          "scope": "Switzerland.",
-          "basis": "regional_variant",
-          "source_ids": [
-            "SRC-014"
-          ],
-          "locale": "de-CH"
-        },
-        {
-          "ipa": "ˈpɔɹ.ʃə",
-          "transcription": "phonemic",
-          "scope": "English (GA), two syllables.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-014",
-            "SRC-013"
-          ],
-          "locale": "en-US"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "located_not_verified",
         "E3": "pending",
-        "notes": "Owner guidance located (two syllables, German pronunciation) but blocked from direct retrieval. Wiktionary also lists one-syllable English /ˈpɔɹʃ/; whether that is a legitimate English adaptation or an orthoepical error relative to the brand is the unresolved question."
+        "notes": "Owner guidance located but blocked; scope of English adaptations unresolved."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -501,6 +321,10 @@
       "limitations": [
         "Primary source not directly verified.",
         "Scope question: brand preference vs English usage."
+      ],
+      "research_source_ids": [
+        "SRC-013",
+        "SRC-014"
       ]
     },
     {
@@ -513,36 +337,16 @@
       "target_type": "place_name",
       "research_focus": "Nasal phonology (nasal diphthong ão).",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ˈsɐ̃w̃ ˈpaw.lu",
-          "transcription": "phonemic",
-          "scope": "Brazilian Portuguese.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-015"
-          ]
-        },
-        {
-          "ipa": "ˌsaʊ ˈpaʊ.loʊ",
-          "transcription": "phonemic",
-          "scope": "English exonym adaptation.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-015"
-          ],
-          "locale": "en-US"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "Phonetic [ˈsɐ̃ʊ̯̃ ˈpaʊ̯.lu] also given by source."
+        "notes": "One collaborative source; regional scope needs corroboration."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -553,6 +357,9 @@
       "limitations": [
         "Paulista regional realization not separately documented.",
         "Single collaborative source."
+      ],
+      "research_source_ids": [
+        "SRC-015"
       ]
     },
     {
@@ -565,26 +372,16 @@
       "target_type": "place_name",
       "research_focus": "Cross-linguistic phonological difficulty (ł, ó, final devoicing of dź).",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "ˈwut͡ɕ",
-          "transcription": "phonemic",
-          "scope": "Standard Polish.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-016"
-          ]
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "Single collaborative source; official city or language-authority source not yet located."
+        "notes": "One collaborative source; official local evidence not located."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -594,6 +391,9 @@
       "verified_on": "2026-12-01",
       "limitations": [
         "English adaptations not yet sourced."
+      ],
+      "research_source_ids": [
+        "SRC-016"
       ]
     },
     {
@@ -610,36 +410,16 @@
       "target_type": "personal_name",
       "research_focus": "Cross-script transliteration and ج realization.",
       "context_dependent": false,
-      "pronunciations": [
-        {
-          "ipa": "xa.diː.d͡ʒa",
-          "transcription": "phonemic",
-          "scope": "Modern Standard Arabic.",
-          "basis": "standard_reference",
-          "source_ids": [
-            "SRC-017"
-          ]
-        },
-        {
-          "ipa": "xəˈdiːd͡ʒə",
-          "transcription": "phonemic",
-          "scope": "English rendering of the romanized name Khadija.",
-          "basis": "exonym_adaptation",
-          "source_ids": [
-            "SRC-018"
-          ],
-          "locale": "en-US"
-        }
-      ],
+      "pronunciations": [],
       "evidence": {
         "E1": "source_located",
         "E2": "none",
         "E3": "pending",
-        "notes": "Regional Arabic realizations of ج (for example [ɡ] or [ʒ]) are expected but not yet sourced, so not listed."
+        "notes": "Regional variation and personal preferences need review."
       },
       "rights": {
         "redistribution": "unresolved",
-        "basis": "Short IPA transcriptions; source terms and ShareAlike applicability not yet decided."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -650,6 +430,10 @@
       "limitations": [
         "Regional variants unsourced.",
         "Individual bearers may have their own preferences."
+      ],
+      "research_source_ids": [
+        "SRC-017",
+        "SRC-018"
       ]
     },
     {
@@ -671,11 +455,11 @@
         "E1": "none",
         "E2": "none",
         "E3": "none",
-        "notes": "Meaning 'moonlight' located; no pronunciation source found."
+        "notes": "No pronunciation source established."
       },
       "rights": {
         "redistribution": "not_cleared",
-        "basis": "No pronunciation content recorded."
+        "basis": "Transcriptions withheld until documented rights clearance and qualified review."
       },
       "review": {
         "status": "not_started",
@@ -686,7 +470,10 @@
       "limitations": [
         "No pronunciation source located.",
         "Locale 'ber' is a collective code; a specific variety must be chosen.",
-        "Replace with another candidate unless a citable lexical source and qualified reviewer are found."
+        "Retain as unresolved; omit from first release if necessary."
+      ],
+      "research_source_ids": [
+        "SRC-020"
       ]
     }
   ]
