@@ -76,11 +76,12 @@ def check_exports(xsd_dir):
             ph = root.findall(SSML_NS + "phoneme")
             assert len(ph) == 1 and ph[0].get("alphabet") == "ipa" and ph[0].get("ph"), p
         # Context-dependent homographs must never become unconditional overrides.
-        cands = load("data/candidates/global-seed-candidates.json")["records"]
+        cands = export_dataset.test_collection()["records"]
         contextual = {r["orthography"] for r in cands if r["context_dependent"]}
         for p in pls:
             graphs = {g.text for g in ET.parse(p).getroot().iter(PLS_NS + "grapheme")}
             assert not graphs & contextual, (p, graphs & contextual)
+        assert not any("varik" == g.text for p in pls for g in ET.parse(p).getroot().iter(PLS_NS + "grapheme")), "ambiguous regional variant exported"
         csv_rows = (Path(a) / "records.csv").read_text(encoding="utf-8").splitlines()
         assert len(csv_rows) - 1 == sum(len(r["pronunciations"]) for r in cands)
         jsonl = (Path(a) / "records.jsonl").read_text(encoding="utf-8").splitlines()
@@ -118,6 +119,7 @@ def main():
     assert not list(sv.iter_errors(manifest)), list(sv.iter_errors(manifest))[0].message
     src_ids = [s["id"] for s in manifest["sources"]]
     assert len(src_ids) == len(set(src_ids))
+    assert all(s.get("redistributed") is False for s in manifest["sources"]), "source material redistribution requires separate review"
     cand = load("data/candidates/global-seed-candidates.json")
     ref = load("data/reference/global-seed.json")
     ids = []
@@ -126,6 +128,9 @@ def main():
             errs = list(rv.iter_errors(r))
             assert not errs, (r["id"], errs[0].message)
             assert r["status"] in allowed, (r["id"], r["status"])
+            assert set(r.get("research_source_ids", [])) <= set(src_ids), r["id"]
+            if r["status"] != "accepted":
+                assert not r["pronunciations"], "uncleared transcriptions in public research inventory"
             for p in r["pronunciations"]:
                 assert set(p["source_ids"]) <= set(src_ids), (r["id"], p["source_ids"])
                 if "context_id" in p:
@@ -144,7 +149,10 @@ def main():
     reviewed["rights"] = {"redistribution": "cleared", "basis": "x", "license": "CC-BY-4.0"}
     must_fail(rv, reviewed, "non-independent reviewer")
     reviewed["review"]["reviewer_independent"] = True
-    assert not list(rv.iter_errors(reviewed)), "gate rejects a fully qualified record"
+    must_fail(rv, reviewed, "no pronunciation even with mock approval")
+    # Synthetic in-memory positive schema test; never stored or treated as evidence.
+    reviewed["pronunciations"] = [dict(ipa="a", transcription="phonemic", scope="Synthetic schema fixture", basis="contextual_reading", source_ids=["SRC-001"], context_id="c1")]
+    assert not list(rv.iter_errors(reviewed)), "gate rejects a structurally complete synthetic fixture"
 
     # 3. Exports: nothing released without accepted records; generators deterministic and valid.
     released = [p for p in (ROOT / "data/exports").rglob("*") if p.is_file() and p.name != ".gitkeep"]
