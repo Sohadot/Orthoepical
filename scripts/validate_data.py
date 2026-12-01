@@ -27,7 +27,7 @@ PLS_NS = "{http://www.w3.org/2005/01/pronunciation-lexicon}"
 SSML_NS = "{http://www.w3.org/2001/10/synthesis}"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 PUBLICATION_FILES = ("publication/oe-001-reference.md", "CITATION.cff", "data/DATASET_CARD.md")
-REQUIRE_PUBLICATION = False  # becomes True once Sprint 02D files exist
+REQUIRE_PUBLICATION = True  # Sprint 02D publication files are mandatory
 
 
 def load(rel):

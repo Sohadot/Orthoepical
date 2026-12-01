@@ -6,4 +6,6 @@
 - [Evidence methodology](https://orthoepical.com/methodology/): source, rights and review policy.
 - [Source repository](https://github.com/Sohadot/Orthoepical): versioned reference.
 
-Global-50 is planned; no dataset or model evaluation is published.
+Global Reference Seed v0.1: 12 research candidates, 0 accepted records; no dataset or model evaluation is published.
+Cite: Sohadot (2026), Orthoepical Error (OE-001), Version 1.0.0, https://orthoepical.com/orthoepical-error/ (no DOI yet).
+Acquisition inquiries: agent@sohadot.com

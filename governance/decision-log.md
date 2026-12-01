@@ -17,5 +17,7 @@
 | D-013 | 2026-12-01 | One record schema governs candidates and accepted records; acceptance gate enforced in schema and tested negatively. |
 | D-014 | 2026-12-01 | PLS only for context-independent, single-variant-per-locale native forms; homographs only as contextual SSML. Exonyms excluded from PLS. |
 | D-015 | 2026-12-01 | Error-record schema v1.1: optional parent_category, system, input_text, observed_on, reference_record; v1.0 records stay valid. |
+| D-016 | 2026-12-01 | OE-001 reference publication v1.0.0 prepared; author recorded as Sohadot; no DOI, peer review or affiliation claimed. |
+| D-017 | 2026-12-01 | Zenodo metadata kept outside /.zenodo.json until owner approval, so enabling the integration cannot publish prematurely. |
 
-Open: trademark/domain history review; release license; data sources; qualified reviewers; deployment; engine tests. No external validation claimed.
+Open: trademark/domain history review; license activation (LICENSING.md); qualified independent reviewers for all 12 candidates; replacement for G50-012 if unsourced; Zenodo deposit; repository settings (governance/repository-settings.md); asking-price publication decision; engine tests. No external validation claimed.

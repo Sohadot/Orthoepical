@@ -19,7 +19,7 @@ Ortho in jade is 10.57:1 on ivory. On sage #E1E7DC, #947039 falls to 3.59:1, so 
 
 Markup: `<span class="wordmark"><span class="wm-ortho">Ortho</span><span class="wm-epical">epical</span></span>`. The spans add no whitespace, so the text content is exactly `Orthoepical`. Where the wordmark is not inside a labelled link, the outer span carries `role="img" aria-label="Orthoepical"`. Titles, metadata, structured data, canonical terminology, documentation, dataset attribution and citation metadata always use the plain spelling **Orthoepical**, never the segmented form.
 
-The segmentation is a visual brand device intended to aid recognition and reading. It is not a claim about the word's etymology (orthoepy is from Greek *orthos* "correct" + *epos* "word"; the visual split does not follow that boundary), and no claim is made that it measurably improves memorability or pronunciation; that has not been tested.
+The segmentation is a visual brand device intended to aid recognition and reading. It is not a claim about the word's etymology (orthoepy derives from Greek *orth-* + *epos* "word", per Merriam-Webster; the visual split Ortho|epical does not follow that boundary), and no claim is made that it measurably improves memorability or pronunciation; that has not been tested.
 
 Sources: `design/wordmark.svg` (vector), `design/social-card.svg` (social artwork). Future reference publication templates reuse the same two tiers.
 
