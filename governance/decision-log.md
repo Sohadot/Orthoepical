@@ -20,4 +20,7 @@
 | D-016 | 2026-12-01 | OE-001 reference publication v1.0.0 prepared; author recorded as Sohadot; no DOI, peer review or affiliation claimed. |
 | D-017 | 2026-12-01 | Zenodo metadata kept outside /.zenodo.json until owner approval, so enabling the integration cannot publish prematurely. |
 
-Open: trademark/domain history review; license activation (LICENSING.md); qualified independent reviewers for all 12 candidates; replacement for G50-012 if unsourced; Zenodo deposit; repository settings (governance/repository-settings.md); asking-price publication decision; engine tests. No external validation claimed.
+| D-018 | 2026-12-01 | Public inventory retains candidate metadata and source links only; pending transcriptions withheld; tests use synthetic fixtures. Earlier public branch/PR history may remain accessible; no history purge claimed. |
+| D-019 | 2026-12-01 | Prioritize exact headword verification for Orthoepical; retain Tiziri unresolved, not a release blocker. |
+
+Open: trademark/domain history review; license activation (LICENSING.md); qualified independent reviewers for all 12 candidates; G50-012 remains unresolved until sourced; Zenodo deposit; repository settings (governance/repository-settings.md); asking-price publication decision; engine tests. No external validation claimed.
