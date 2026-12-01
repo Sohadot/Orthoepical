@@ -1,0 +1,9 @@
+# Orthoepical
+
+> Pronunciation Integrity for Voice AI. Proposed operational terminology, not an established standard.
+
+- [Orthoepical Error — OE-001](https://orthoepical.com/orthoepical-error/): definition and illustrative reporting example.
+- [Evidence methodology](https://orthoepical.com/methodology/): source, rights and review policy.
+- [Source repository](https://github.com/Sohadot/Orthoepical): versioned reference.
+
+Global-50 is planned; no dataset or model evaluation is published.
