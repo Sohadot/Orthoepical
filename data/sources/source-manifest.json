@@ -28,9 +28,9 @@
       "url": "https://www.collinsdictionary.com/dictionary/english/orthoepical",
       "attribution": "Collins English Dictionary, HarperCollins",
       "source_type": "edited_dictionary",
-      "accessed_on": "2026-12-01",
-      "access_result": "blocked_403",
-      "content_checked": "Source lead retained; see candidate status for research limitations. No source pronunciation reproduced.",
+      "accessed_on": "2026-12-03",
+      "access_result": "retrieved",
+      "content_checked": "Directly checked the exact headword orthoepical. Collins provides a British English (en-GB) pronunciation; this source does not verify the en-US candidate G50-001. The earlier 2026-12-01 retrieval attempt returned HTTP 403. No source pronunciation reproduced.",
       "terms": "Publisher copyright, all rights reserved. Reuse rights require separate assessment.",
       "redistributed": false
     },
