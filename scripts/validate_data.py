@@ -4,6 +4,10 @@
 Usage: python3 scripts/validate_data.py [--xsd-dir DIR]
 With --xsd-dir (containing W3C pls.xsd and synthesis.xsd), generated PLS and
 SSML are also validated against the official schemas with xmllint.
+
+Semantic checks on error records run on terminology/examples only: the repository
+stores no observation records. Observation records kept elsewhere are covered
+only if their owner calls error_record_problems on them.
 """
 from pathlib import Path
 import argparse
@@ -15,9 +19,13 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 
 import jsonschema
+
+if not __debug__:  # python -O or PYTHONOPTIMIZE would silently remove every gate below
+    sys.exit("validate_data.py: refusing to run with assertions disabled")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -42,6 +50,71 @@ def validator(rel):
 
 def must_fail(v, inst, why):
     assert list(v.iter_errors(inst)), f"schema accepted an invalid record: {why}"
+
+
+def same_text(a, b):
+    """Same text apart from Unicode composition. Stricter than the collision keys."""
+    return unicodedata.normalize("NFC", a) == unicodedata.normalize("NFC", b)
+
+
+def applicable_forms(rec, ref):
+    """(forms that can support this error record, forms that must not be called errors).
+    Support needs the same locale, the same sentence for a contextual reading, the
+    matching kind of reference, and a scope that is general or quoted exactly."""
+    x = export_dataset
+    home, kind = x.canonical_locale(rec["locale"]), rec["reference"]["basis"]
+    sentences = {c["id"]: c["text"] for c in ref.get("contexts", [])}
+    usable, variants = set(), set()
+    for p in ref["pronunciations"]:
+        loc, preference = x.effective_locale(ref, p), p["basis"] == "stated_preference"
+        if "context_id" in p:
+            if not same_text(sentences.get(p["context_id"], ""), rec["context"]):
+                continue
+        elif ref["context_dependent"] or p["basis"] == "contextual_reading":
+            continue
+        if x.overlaps(loc, home):
+            variants.add(x.same_ipa(p["ipa"]))
+        general = x.is_general(ref, p) and (p["basis"] in ("standard_reference", "contextual_reading") or
+                                            p["basis"] == "regional_variant" and "locale" in p)
+        if (loc == home and kind in ("illustrative", "explicit_preference" if preference else "linguistic_reference")
+                and (general or same_text(p["scope"], rec["reference"]["scope"]))):
+            usable.add(x.same_ipa(p["ipa"]))
+    # Against a person's own preference, a general form is a mismatch, not a variant.
+    return usable, usable if kind == "explicit_preference" else variants
+
+
+def error_record_problems(rec, reference=()):
+    """Rules JSON Schema cannot express for one schema-valid error record.
+    reference holds the accepted reference records. A lint, not an evidence decision."""
+    x = export_dataset
+    out = [f"accepted_ipa: {x.ipa_problem(s)}" for s in rec["accepted_ipa"] if x.ipa_problem(s)]
+    if x.ipa_problem(rec["observed_ipa"]):
+        out.append(f"observed_ipa: {x.ipa_problem(rec['observed_ipa'])}")
+    accepted = {x.same_ipa(s) for s in rec["accepted_ipa"]}
+    if not x.LOCALE.fullmatch(rec["locale"]):
+        return out + ["invalid locale tag"]
+    if "reference_record" in rec:
+        match = [r for r in reference if r["id"] == rec["reference_record"]]
+        if len(match) != 1 or match[0]["status"] != "accepted":
+            out.append("reference_record is not an accepted record")
+        elif not same_text(rec["target"], match[0]["orthography"]):
+            out.append("reference_record describes another word")
+        else:
+            usable, variants = applicable_forms(rec, match[0])
+            if not usable:
+                out.append("reference_record has no pronunciation for this locale, context and scope")
+            elif not accepted <= usable:
+                out.append("accepted_ipa is not supported by reference_record")
+            accepted |= variants
+    if rec["assessment"] != "unresolved" and x.same_ipa(rec["observed_ipa"]) in accepted:
+        out.append("reported as an error, but the observed form is an accepted variant")
+    if rec["assessment"] == "confirmed":
+        for name, text in (("reference.source", rec["reference"]["source"]),
+                           ("reference.scope", rec["reference"]["scope"]),
+                           ("observation_evidence", rec["observation_evidence"])):
+            if x.text_problem(text):
+                out.append(f"{name}: {x.text_problem(text)}")
+    return out
 
 
 def tree_hash(d):
@@ -94,12 +167,9 @@ def check_exports(xsd_dir):
         return len(pls), len(ssml)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--xsd-dir")
-    args = ap.parse_args()
-
+def run_checks(xsd_dir=None):
     # 1. Error-record schema and every public example.
+    ref = load("data/reference/global-seed.json")
     ev = validator("terminology/error-record.schema.json")
     examples = sorted((ROOT / "terminology/examples").glob("*.json"))
     for f in examples:
@@ -107,6 +177,7 @@ def main():
         errs = list(ev.iter_errors(rec))
         assert not errs, (f.name, errs[0].message)
         assert rec["record_kind"] == "illustrative", f"{f.name}: examples must be illustrative"
+        assert not error_record_problems(rec, ref["records"]), (f.name, error_record_problems(rec, ref["records"]))
     base = json.loads(examples[0].read_text(encoding="utf-8"))
     must_fail(ev, base | {"record_kind": "observation"}, "observation without evidence")
     must_fail(ev, base | {"system": {"name": "x"}}, "illustrative with system")
@@ -121,7 +192,6 @@ def main():
     assert len(src_ids) == len(set(src_ids))
     assert all(s.get("redistributed") is False for s in manifest["sources"]), "source material redistribution requires separate review"
     cand = load("data/candidates/global-seed-candidates.json")
-    ref = load("data/reference/global-seed.json")
     ids = []
     for coll, allowed in ((cand, {"candidate", "unresolved", "replaced"}), (ref, {"accepted"})):
         for r in coll["records"]:
@@ -139,6 +209,8 @@ def main():
     assert len(ids) == len(set(ids)), "record IDs must be unique across candidates and reference"
     if not ref["records"]:
         assert ref["status"] == "not_released" and ref["license"] is None
+    problems = export_dataset.release_problems(ref)
+    assert not problems, problems
     # The acceptance gate cannot be bypassed by status alone.
     promoted = copy.deepcopy(cand["records"][1]) | {"status": "accepted"}
     must_fail(rv, promoted, "accepted without E3 review, cleared rights, license")
@@ -154,10 +226,10 @@ def main():
     reviewed["pronunciations"] = [dict(ipa="a", transcription="phonemic", scope="Synthetic schema fixture", basis="contextual_reading", source_ids=["SRC-001"], context_id="c1")]
     assert not list(rv.iter_errors(reviewed)), "gate rejects a structurally complete synthetic fixture"
 
-    # 3. Exports: nothing released without accepted records; generators deterministic and valid.
-    released = [p for p in (ROOT / "data/exports").rglob("*") if p.is_file() and p.name != ".gitkeep"]
-    assert bool(released) == bool(ref["records"]), "exports must exist exactly when records are accepted"
-    n_pls, n_ssml = check_exports(args.xsd_dir)
+    # 3. Exports: the whole directory must equal the one current release, or be empty.
+    problems = export_dataset.export_tree_problems(ref)
+    assert not problems, problems
+    n_pls, n_ssml = check_exports(xsd_dir)
 
     # 4. Canonical definition consistency across sources.
     def definition(rel):
@@ -198,7 +270,17 @@ def main():
 
     print(f"PASS: {len(examples)} examples, {len(cand['records'])} candidates, {len(ref['records'])} accepted, "
           f"{len(src_ids)} sources, gate negative tests, deterministic exports ({n_pls} PLS, {n_ssml} SSML"
-          f"{', W3C XSD-valid' if args.xsd_dir else ''}), definition consistency, licensing scopes, claim scan")
+          f"{', W3C XSD-valid' if xsd_dir else ''}), definition consistency, licensing scopes, claim scan")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--xsd-dir")
+    args = ap.parse_args()
+    run_checks(args.xsd_dir)
+    import test_gates
+    if not test_gates.run():
+        sys.exit("FAIL: gate regression tests")
 
 
 if __name__ == "__main__":
