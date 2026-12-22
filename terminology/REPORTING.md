@@ -52,3 +52,17 @@ Use `;` to separate multiple `subtypes` or `accepted_ipa` values.
 ## Validated examples
 - [contextual-mismatch.json](examples/contextual-mismatch.json) — *lead* (illustrative, v1.0)
 - [lexical-stress.json](examples/lexical-stress.json) — *photograph* (illustrative, v1.1)
+
+## Proposed clarifications (draft, not part of version 1.0)
+Proposed 2026-12-22 for review. The schema, templates and examples above are unchanged. If adopted, these steps take precedence over the guidance above on missing or conflicting evidence, including the `unresolved` row of the assessment table; until then, that guidance applies.
+
+Before choosing a tag, answer these questions in order:
+
+1. **Is it in scope?** A different word, or a wrong expansion of a number, date, unit or abbreviation, is not an orthoepical error. If the context does not show which expansion was intended, keep the case for quality-assurance review outside this record format.
+2. **Is there a usable reference** with a documented scope for this word, locale and context?
+   - If not, or if the intended item is unclear, keep the case for quality-assurance review outside this record format. Make no OE-001 record and do not fill `accepted_ipa` with a guess.
+   - If a usable accepted set can be filled in `accepted_ipa` truthfully but the reference is contested, report `"assessment": "unresolved"` and hand off no correction.
+3. **Is the observed form an accepted variant** for that locale and context? If so, there is no error to report.
+4. **Which tags fit?** Use every tag that applies. No tag outranks another. Version 1.0 has no tag for lexical tone or pitch accent; do not force such a case into another tag.
+
+An explicit preference, such as a name bearer's own pronunciation, applies only within its documented scope. No observation is confirmed automatically.
