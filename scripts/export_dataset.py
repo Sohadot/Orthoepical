@@ -14,6 +14,8 @@ LF line endings: identical input gives byte-identical output.
 
 Data defects stop the export before anything is written. Forms that are scoped,
 contextual or contested are left out of PLS/SSML and reported as HELD lines.
+A form is general only if its reviewed scope is exactly the statement built by
+general_scope(), e.g. "General use in en-US"; any other scope text keeps it out.
 """
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
@@ -38,6 +40,9 @@ CSV_FIELDS = ["id", "orthography", "language", "locale", "target_type", "context
               "source_ids", "E1", "E2", "E3", "status", "license"]
 
 
+FIXTURE_SCOPE = "Synthetic software fixture"
+
+
 def test_collection():
     """Constructed software-only fixtures; never reference evidence."""
     def rec(id_, word, locale, pronunciations, contexts=None):
@@ -48,7 +53,7 @@ def test_collection():
                 "evidence": {"E1": "none", "E2": "none", "E3": "none"},
                 "rights": {"redistribution": "unresolved"}}
     def pron(ipa, context=None, locale=None, basis="standard_reference"):
-        p = {"ipa": ipa, "transcription": "phonemic", "scope": "Synthetic software fixture",
+        p = {"ipa": ipa, "transcription": "phonemic", "scope": FIXTURE_SCOPE,
              "basis": basis, "source_ids": []}
         if context:
             p["context_id"] = context
@@ -147,13 +152,36 @@ def canonical_locale(tag):
 
 
 def overlaps(a, b):
-    """One canonical locale covers the other (en / en-US, zh-CN / zh-Hans-CN)."""
-    a, b = a.split("-"), b.split("-")
-    return a[0] == b[0] and (set(a) <= set(b) or set(b) <= set(a))
+    """Could one speaker's locale match both canonical tags? A missing script or
+    region matches any (en-Latn / en-US), and so does a numeric area such as 419.
+    Variant subtags never separate two tags."""
+    def parts(tag):
+        head, *rest = tag.split("-")
+        script = rest.pop(0) if rest and len(rest[0]) == 4 and rest[0].isalpha() else None
+        region = rest[0] if rest and re.fullmatch(r"[A-Z]{2}", rest[0]) else None
+        return head, script, region
+    (lang_a, *sub_a), (lang_b, *sub_b) = parts(a), parts(b)
+    return lang_a == lang_b and all(x is None or y is None or x == y for x, y in zip(sub_a, sub_b))
 
 
 def effective_locale(record, pron):
     return canonical_locale(pron.get("locale", record["locale"]))
+
+
+def general_scope(locale, context_id=None):
+    """The only scope text that states general applicability. The reviewer approves it
+    with the record; no other wording is interpreted."""
+    return f"General use in {locale}" + (f", context {context_id}" if context_id else "")
+
+
+def is_general(record, pron):
+    if record["status"] == "synthetic_fixture":  # not a schema status: impossible in a release
+        return pron["scope"] == FIXTURE_SCOPE
+    return pron["scope"] == general_scope(effective_locale(record, pron), pron.get("context_id"))
+
+
+def form(pron):
+    return same_ipa(pron["ipa"]), pron["transcription"]
 
 
 # --- Input checks -----------------------------------------------------------
@@ -195,31 +223,53 @@ def structural_problems(records, statuses):
 
 
 def release_problems(data):
-    """Everything that must hold before a release is written. Shared with validate_data.py."""
+    """Everything that must hold before a release, including an empty one.
+    Shared with validate_data.py. Not evidence that a source or license is valid."""
     import jsonschema
 
     def load(rel):
         return json.loads((ROOT / rel).read_text(encoding="utf-8"))
-    schema = jsonschema.Draft202012Validator(load("data/schemas/pronunciation-reference.schema.json"))
+
+    def check(schema, item, name):
+        for e in schema.iter_errors(item):
+            where = "/".join(str(x) for x in e.absolute_path) or "top level"
+            out.append(f"{name}: schema rule '{e.validator}' failed at {where}")
     out = []
-    for n, r in enumerate(data["records"]):
-        for e in schema.iter_errors(r):
-            where = "/".join(str(x) for x in e.absolute_path) or "record"
-            out.append(f"record #{n + 1}: schema rule '{e.validator}' failed at {where}")
+    record_schema = jsonschema.Draft202012Validator(load("data/schemas/pronunciation-reference.schema.json"))
+    source_schema = jsonschema.Draft202012Validator(load("data/schemas/source-manifest.schema.json"))
+    manifest = load("data/sources/source-manifest.json")
+    research = load("data/candidates/global-seed-candidates.json")["records"]
+    check(source_schema, manifest, "source manifest")
+    for name, records in (("candidate", research), ("record", data["records"])):
+        for n, r in enumerate(records):
+            check(record_schema, r, f"{name} #{n + 1}")
     if out:
         return sorted(out)
-    if data.get("status") != "released" or not str(data.get("license") or "").strip():
-        out.append("collection status and release license must be explicit")
+    sources = [s["id"] for s in manifest["sources"]]
+    if len(sources) != len(set(sources)):
+        out.append("source manifest: duplicate source ID")
+    out += [f"{s['id']}: redistributed source material needs separate review"
+            for s in manifest["sources"] if s.get("redistributed") is not False]
+    candidates = [r["id"] for r in research]
+    if len(candidates) != len(set(candidates)):
+        out.append("duplicate candidate ID")
+    for r in research:
+        if r["status"] == "accepted" or r["pronunciations"]:
+            out.append(f"{r['id']}: research candidate is accepted or holds a transcription")
     if not VERSION.fullmatch(str(data.get("version"))):
         out.append("collection version must be MAJOR.MINOR.PATCH")
+    if not data["records"]:
+        if data.get("status") != "not_released" or data.get("license") is not None:
+            out.append("an empty collection must be not_released and unlicensed")
+    elif data.get("status") != "released" or not str(data.get("license") or "").strip():
+        out.append("collection status and release license must be explicit")
     out += structural_problems(data["records"], {"accepted"})
-    sources = {s["id"] for s in load("data/sources/source-manifest.json")["sources"]}
-    research = {r["id"] for r in load("data/candidates/global-seed-candidates.json")["records"]}
-    for r in data["records"]:
+    for r in data["records"] + research:
         cited = set(r.get("research_source_ids", [])).union(*(p["source_ids"] for p in r["pronunciations"]))
-        if not cited <= sources:
+        if not cited <= set(sources):
             out.append(f"{r['id']}: cites a source missing from the source manifest")
-        if r["id"] in research:
+    for r in data["records"]:
+        if r["id"] in candidates:
             out.append(f"{r['id']}: also listed as a research candidate")
         if any(text_problem(p["scope"]) for p in r["pronunciations"]):
             out.append(f"{r['id']}: placeholder pronunciation scope")
@@ -248,7 +298,7 @@ def pls_documents(records, held):
     """One lexicon per locale. A PLS entry applies to every occurrence of its
     grapheme, so a form is written only if nothing in the collection suggests that
     it is scoped, contextual or contested. Everything else is reported in held.
-    Free-text scope is never interpreted."""
+    A form whose scope is unclear still counts as a competitor."""
     contextual, blocked, forms = set(), [], {}
     for r in records:
         key = match_key(r["orthography"])
@@ -271,12 +321,15 @@ def pls_documents(records, held):
                 forms.setdefault((loc, key), []).append((r, p))
     by_locale = {}
     for (loc, key), found in forms.items():
-        rivals = {(same_ipa(p["ipa"]), p["transcription"]) for (l, k), f in forms.items()
+        rivals = {form(p) for (l, k), f in forms.items()
                   if k == key and overlaps(l, loc) for _, p in f}
         if len(rivals) > 1 or any(k == key and overlaps(l, loc) for l, k in blocked):
             held += [f"PLS {r['id']}: competing pronunciations for one word and locale" for r, _ in found]
             continue
         for r, p in found:
+            if not is_general(r, p):
+                held.append(f"PLS {r['id']}: general use is not stated in the reviewed scope")
+                continue
             by_locale.setdefault(loc, {})[r["orthography"]] = unicodedata.normalize("NFC", p["ipa"])
     docs = {}
     for loc in sorted(by_locale):
@@ -317,10 +370,30 @@ def locate(word, text):
     return whole[0] if len(whole) == 1 else None
 
 
+def context_key(text):
+    """Collision key for a sentence or meaning: letters and digits only."""
+    return " ".join(re.findall(r"\w+", match_key(text)))
+
+
+def reading_claims(records):
+    """(locale, word, sentence, meaning, form) for each reading that could
+    apply to a sentence. A reading given without a context applies to every sentence."""
+    out = []
+    for r in records:
+        contexts = {c["id"]: c for c in r.get("contexts", [])}
+        for p in r["pronunciations"]:
+            if p["basis"] in ("contextual_reading", "standard_reference", "regional_variant"):
+                c = contexts.get(p.get("context_id"))
+                out.append((effective_locale(r, p), match_key(r["orthography"]),
+                            c and context_key(c["text"]), c and context_key(c["meaning"]), form(p)))
+    return out
+
+
 def ssml_documents(records, held):
     """One example per context, only when a single reading in the record's own
-    locale applies and its position in the sentence is unambiguous."""
-    docs = {}
+    locale applies and its position in the sentence is unambiguous. Readings are
+    compared across records by sentence and by meaning, never by context ID."""
+    docs, claims = {}, reading_claims(records)
     for r in records:
         if not r["context_dependent"]:
             continue
@@ -340,15 +413,22 @@ def ssml_documents(records, held):
                     held.append(f"SSML {name}: {p['basis']} is not a general contextual reading")
                 else:
                     prons.append(p)
-            if contested or len({(same_ipa(p["ipa"]), p["transcription"]) for p in prons}) > 1:
+            text = c["text"]
+            if prons and not re.search(re.escape(r["orthography"]), text, flags=re.IGNORECASE):
+                raise ExportError(f"{name}: context does not contain the target")
+            word, sentence, meaning = match_key(r["orthography"]), context_key(c["text"]), context_key(c["meaning"])
+            forms = {form(p) for p in prons}
+            forms |= {f for loc, w, s, m, f in claims if prons and w == word and overlaps(loc, home)
+                      and (s is None or s == sentence or m == meaning)}
+            if contested or len(forms) > 1:
                 held.append(f"SSML {name}: competing readings for one context")
                 continue
             if not prons:
                 held.append(f"SSML {name}: no exportable reading")
                 continue
-            text = c["text"]
-            if not re.search(re.escape(r["orthography"]), text, flags=re.IGNORECASE):
-                raise ExportError(f"{name}: context does not contain the target")
+            if not any(is_general(r, p) for p in prons):
+                held.append(f"SSML {name}: general use is not stated in the reviewed scope")
+                continue
             m = locate(r["orthography"], text)
             if not m:
                 held.append(f"SSML {name}: target is not one clearly delimited word")
@@ -465,12 +545,15 @@ def export_tree_problems(data, exports=None):
 
 def release():
     data = json.loads(REFERENCE.read_text(encoding="utf-8"))
-    if not data["records"]:
-        print("No accepted records: nothing released, data/exports/ left unchanged.")
-        return
     problems = release_problems(data)
     if problems:
         raise ExportError("; ".join(problems))
+    if not data["records"]:
+        stale = export_tree_problems(data)
+        if stale:
+            raise ExportError("data/exports/ needs a manual decision; nothing changed: " + "; ".join(stale))
+        print("No accepted records: nothing released, data/exports/ left unchanged.")
+        return
     held = []
     files = render(data["records"], {k: v for k, v in data.items() if k != "records"}, held)
     out = EXPORTS / data["version"]

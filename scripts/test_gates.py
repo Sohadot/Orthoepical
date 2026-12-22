@@ -27,13 +27,23 @@ LEAD = [{"id": "c1", "text": "Please lead the team.", "meaning": "guide"},
 
 
 def pron(ipa="mavik", basis="standard_reference", **extra):
-    return {"ipa": ipa, "transcription": "phonemic", "scope": "Synthetic scope", "basis": basis,
-            "source_ids": ["SRC-001"]} | extra
+    return {"ipa": ipa, "transcription": "phonemic", "basis": basis, "source_ids": ["SRC-001"]} | extra
+
+
+def with_scope(p, locale):
+    """Fill in a missing scope: the general statement, or a limited one for scoped bases."""
+    scope = "Synthetic scope"
+    if p["basis"] in ("standard_reference", "regional_variant", "contextual_reading"):
+        head, *rest = p.get("locale", locale).split("-")
+        tag = "-".join([head.lower()] + [s.upper() if len(s) == 2 else s for s in rest])
+        scope = f"General use in {tag}" + (f", context {p['context_id']}" if "context_id" in p else "")
+    return {"scope": scope} | p
 
 
 def record(*prons, id="G50-901", word="mavik", locale="en-US", **extra):
     return {"id": id, "status": "accepted", "orthography": word, "language": "Synthetic", "locale": locale,
-            "target_type": "common_word", "context_dependent": False, "pronunciations": list(prons) or [pron()],
+            "target_type": "common_word", "context_dependent": False,
+            "pronunciations": [with_scope(p, locale) for p in prons or [pron()]],
             "evidence": {"E1": "verified", "E2": "none", "E3": "reviewed", "notes": "Synthetic"},
             "rights": {"redistribution": "cleared", "basis": "Synthetic", "license": "CC-BY-4.0"},
             "review": {"status": "approved", "reviewer_role": "Synthetic", "reviewer_qualification": "Synthetic",
@@ -125,6 +135,29 @@ class Lexicon(unittest.TestCase):
         for a, b in (("en", "en-US"), ("zh-CN", "zh-Hans-CN")):
             self.assertEqual(lexicon(record(locale=a), record(pron("mavek"), id="G50-902", locale=b)), {}, (a, b))
 
+    def test_partly_specified_locales_can_collide(self):
+        def pair(a, b, ipa="mavek"):
+            return set(lexicon(record(locale=a), record(pron(ipa), id="G50-902", locale=b)))
+        for a, b in (("en-Latn", "en-US"), ("sr-Latn", "sr-RS"), ("es-419", "es-MX"), ("de-1996", "de-AT"),
+                     ("en-GB-oxendict", "en-GB-scotland")):
+            self.assertEqual(pair(a, b), set(), (a, b))
+            self.assertEqual(pair(a, b, "mavik"), {a, b}, "identical forms do not compete")
+        for a, b in (("en-US", "en-GB"), ("sr-Latn", "sr-Cyrl"), ("sr-Latn-RS", "sr-Cyrl-RS"), ("en-Latn", "fr-FR")):
+            self.assertEqual(pair(a, b), {a, b}, "separate varieties stay independent")
+
+    def test_general_use_must_be_stated_exactly(self):
+        for scope in ("Only the bearer X; not a general pronunciation", "General American", "general use in en-US",
+                      "General use in en-GB", "General use in en-US, context c1", "General use in en-US (mostly)",
+                      "General use in en-US ", "Synthetic software fixture"):
+            limited = record(pron(scope=scope))
+            self.assertEqual(lexicon(limited), {}, scope)
+            competitor = record(pron("mavek"), id="G50-902")
+            self.assertEqual(lexicon(limited, competitor), {}, "an unclear form still competes")
+        self.assertEqual(lexicon(record(pron(scope="General use in en-US"))), {"en-US": {"mavik": ["mavik"]}})
+        held = []
+        X.render([record(pron(scope="Only the bearer X"))], {}, held)
+        self.assertEqual(held, ["PLS G50-901: general use is not stated in the reviewed scope"])
+
 
 class Ssml(unittest.TestCase):
     def test_marks_the_whole_word(self):
@@ -138,6 +171,33 @@ class Ssml(unittest.TestCase):
 
     def test_scoped_preference_is_held(self):
         self.assertEqual(ssml(contextual(reading("mavik", basis="stated_preference"))), {})
+
+    def test_records_disagreeing_about_a_sentence_are_all_held(self):
+        one = contextual(reading("mavik"))
+        for text, meaning in ((LEAD[0]["text"], LEAD[0]["meaning"]), ("please  LEAD the team", "other"),
+                              ("They lead us.", "Guide.")):
+            other = [{"id": "x9", "text": text, "meaning": meaning}, LEAD[1]]
+            for loc in ("en-US", "en-Latn", "en"):
+                two = contextual(reading("mavek", "x9"), contexts=other, id="G50-902", locale=loc)
+                self.assertEqual(ssml(one, two), {}, (text, loc))
+                self.assertEqual(ssml(two, one), {}, (text, loc))
+        self.assertEqual(ssml(one, record(pron("mavek"), id="G50-902", word="Lead")), {}, "plain record competes")
+
+    def test_independent_or_agreeing_records_are_kept(self):
+        one, both = contextual(reading("mavik")), {"G50-901-c1", "G50-902-c1"}
+        other = [{"id": "c1", "text": "The lead pipe.", "meaning": "of metal"}, LEAD[1]]
+        self.assertEqual(set(ssml(one, contextual(reading("mavek"), contexts=other, id="G50-902"))), both,
+                         "the same context ID is not the same context")
+        self.assertEqual(set(ssml(one, contextual(reading("mavik"), id="G50-902"))), both)
+        self.assertEqual(set(ssml(one, contextual(reading("mavek"), id="G50-902", locale="en-GB"))), both)
+
+    def test_one_sentence_with_two_meanings_is_held(self):
+        ctx = [LEAD[0], LEAD[0] | {"id": "c2", "meaning": "metal"}]
+        self.assertEqual(ssml(contextual(reading("mavik"), reading("mavek", "c2"), contexts=ctx)), {})
+
+    def test_general_use_must_be_stated_for_the_context(self):
+        for scope in ("Only the bearer X", "General use in en-US", "General use in en-US, context c2"):
+            self.assertEqual(ssml(contextual(reading("mavik", scope=scope))), {}, scope)
 
     def test_other_locale_is_held(self):
         self.assertEqual(ssml(contextual(reading("mavik", locale="en-GB"))), {})
@@ -160,6 +220,8 @@ class Ssml(unittest.TestCase):
         ctx = [{"id": "c1", "text": "Nothing here.", "meaning": "x"}, LEAD[1]]
         with self.assertRaises(REFUSED):
             ssml(contextual(reading("mavik"), contexts=ctx))
+        with self.assertRaises(REFUSED):
+            ssml(contextual(reading("mavik", scope="Limited"), contexts=ctx))
 
     def test_duplicate_context_ids_are_refused(self):
         for other in ("c1", "C1"):
@@ -244,7 +306,7 @@ class ErrorRecords(unittest.TestCase):
 
     def test_accepted_variant_is_not_an_error(self):
         self.assertTrue(self.problems(observed_ipa="/mavik/"))
-        self.assertTrue(self.problems([record(pron(), pron("mavuk", "regional_variant", locale="en-GB"))],
+        self.assertTrue(self.problems([record(pron(), pron("mavuk", "regional_variant"))],
                                       reference_record="G50-901"))
 
     def test_reference_record_must_support_the_claim(self):
@@ -252,6 +314,35 @@ class ErrorRecords(unittest.TestCase):
         self.assertTrue(self.problems([record(status="unresolved")], reference_record="G50-901"))
         self.assertTrue(self.problems([record(word="other")], reference_record="G50-901"))
         self.assertTrue(self.problems([record(pron("mavek"))], reference_record="G50-901"))
+
+    def test_reference_must_fit_locale_scope_and_context(self):
+        def bad(*prons, **changes):
+            return self.problems([record(*prons)], reference_record="G50-901", **changes)
+        self.assertTrue(bad(pron(locale="en-GB")), "other locale")
+        self.assertTrue(bad(pron("mavek"), pron(locale="en-GB")), "no union across locales")
+        self.assertTrue(bad(pron(scope="Only the bearer X")), "limited scope")
+        self.assertTrue(bad(pron(basis="regional_variant")), "variant without its own locale")
+        self.assertTrue(bad(pron(basis="stated_preference")), "preference is not general")
+        self.assertTrue(self.problems([record(word="Mavik")], reference_record="G50-901"), "similar is not equal")
+        self.assertTrue(self.problems([record(), record()], reference_record="G50-901"), "ambiguous reference")
+        self.assertTrue(self.problems(locale="en_US"))
+        self.assertEqual(self.problems([record(locale="en-us")], reference_record="G50-901"), [])
+        self.assertEqual(bad(pron(), pron("mavuk", locale="en-GB")), [], "a form from another locale is no variant")
+
+    def test_scoped_preference_supports_only_its_own_scope(self):
+        ref = [record(pron("mavuk"), pron(basis="stated_preference", scope="Bearer X"))]
+        quoted = {"basis": "explicit_preference", "source": "Synthetic source", "scope": "Bearer X"}
+        self.assertEqual(self.problems(ref, reference_record="G50-901", reference=quoted), [])
+        for change in ({"scope": "Bearer Y"}, {"basis": "linguistic_reference"}):
+            self.assertTrue(self.problems(ref, reference_record="G50-901", reference=quoted | change))
+
+    def test_contextual_reference_needs_the_same_sentence(self):
+        ref = [contextual(reading("mavik"), reading("mavuk", "c2"))]
+        use = {"target": "lead", "reference_record": "G50-901"}
+        self.assertEqual(self.problems(ref, context=LEAD[0]["text"], **use), [])
+        for sentence in (LEAD[1]["text"], "Another lead."):
+            self.assertTrue(self.problems(ref, context=sentence, **use), sentence)
+        self.assertTrue(self.problems([contextual(pron())], context=LEAD[0]["text"], **use), "no context given")
 
 
 class Release(unittest.TestCase):
@@ -339,6 +430,47 @@ class Release(unittest.TestCase):
         (self.exports / ".gitkeep").write_text("")
         (self.exports / "x.pls").write_text("x")
         self.assertFalse(self.valid())
+
+    def test_empty_release_checks_the_tree_and_the_registry(self):
+        r = self.python("scripts/export_dataset.py")
+        self.assertEqual((r.returncode, "nothing released" in r.stdout), (0, True), r.stderr)
+        for rel in ("stale.pls", "0.0.9/pls/en-US.pls"):
+            stale = self.exports / rel
+            stale.parent.mkdir(parents=True, exist_ok=True)
+            stale.write_text("stale")
+            before = self.tree()
+            self.assert_refused(self.python("scripts/export_dataset.py"), before)
+            shutil.rmtree(self.exports)
+            self.exports.mkdir()
+            (self.exports / ".gitkeep").touch()
+        for change in ({"status": "released"}, {"license": "CC-BY-4.0"}, {"version": "../x"}):
+            self.assert_refused(self.release(**({"status": "not_released", "license": None} | change)), self.tree())
+
+    def test_release_checks_the_source_and_candidate_registries(self):
+        def edit(rel, change):
+            path = self.repo / rel
+            original = path.read_text(encoding="utf-8")
+            data = json.loads(original)
+            change(data)
+            path.write_text(json.dumps(data), encoding="utf-8")
+            return lambda: path.write_text(original, encoding="utf-8")
+        sources, research = "data/sources/source-manifest.json", "data/candidates/global-seed-candidates.json"
+        before = self.tree()
+        for rel, change in (
+                (sources, lambda d: d["sources"][3].update(redistributed=True)),
+                (sources, lambda d: d["sources"][3].pop("redistributed")),
+                (sources, lambda d: d["sources"].append(d["sources"][0])),
+                (sources, lambda d: d["sources"][0].update(id="bad")),
+                (sources, lambda d: d["sources"][0].pop("terms")),
+                (research, lambda d: d["records"].append(d["records"][0])),
+                (research, lambda d: d["records"][0].update(research_source_ids=["SRC-999"])),
+                (research, lambda d: d["records"][0].update(pronunciations=[pron(scope="x")])),
+                (research, lambda d: d["records"].append(record(id="G50-950")))):
+            restore = edit(rel, change)
+            self.assert_refused(self.release(record()), before)
+            self.assert_refused(self.release(status="not_released", license=None), before)
+            restore()
+        self.assertEqual(self.release(record()).returncode, 0)
 
     def test_new_version_beside_old_release_is_held(self):
         self.assertEqual(self.release(record()).returncode, 0)

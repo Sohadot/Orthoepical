@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 
 import jsonschema
@@ -51,6 +52,37 @@ def must_fail(v, inst, why):
     assert list(v.iter_errors(inst)), f"schema accepted an invalid record: {why}"
 
 
+def same_text(a, b):
+    """Same text apart from Unicode composition. Stricter than the collision keys."""
+    return unicodedata.normalize("NFC", a) == unicodedata.normalize("NFC", b)
+
+
+def applicable_forms(rec, ref):
+    """(forms that can support this error record, forms that must not be called errors).
+    Support needs the same locale, the same sentence for a contextual reading, the
+    matching kind of reference, and a scope that is general or quoted exactly."""
+    x = export_dataset
+    home, kind = x.canonical_locale(rec["locale"]), rec["reference"]["basis"]
+    sentences = {c["id"]: c["text"] for c in ref.get("contexts", [])}
+    usable, variants = set(), set()
+    for p in ref["pronunciations"]:
+        loc, preference = x.effective_locale(ref, p), p["basis"] == "stated_preference"
+        if "context_id" in p:
+            if not same_text(sentences.get(p["context_id"], ""), rec["context"]):
+                continue
+        elif ref["context_dependent"] or p["basis"] == "contextual_reading":
+            continue
+        if x.overlaps(loc, home):
+            variants.add(x.same_ipa(p["ipa"]))
+        general = x.is_general(ref, p) and (p["basis"] in ("standard_reference", "contextual_reading") or
+                                            p["basis"] == "regional_variant" and "locale" in p)
+        if (loc == home and kind in ("illustrative", "explicit_preference" if preference else "linguistic_reference")
+                and (general or same_text(p["scope"], rec["reference"]["scope"]))):
+            usable.add(x.same_ipa(p["ipa"]))
+    # Against a person's own preference, a general form is a mismatch, not a variant.
+    return usable, usable if kind == "explicit_preference" else variants
+
+
 def error_record_problems(rec, reference=()):
     """Rules JSON Schema cannot express for one schema-valid error record.
     reference holds the accepted reference records. A lint, not an evidence decision."""
@@ -59,17 +91,21 @@ def error_record_problems(rec, reference=()):
     if x.ipa_problem(rec["observed_ipa"]):
         out.append(f"observed_ipa: {x.ipa_problem(rec['observed_ipa'])}")
     accepted = {x.same_ipa(s) for s in rec["accepted_ipa"]}
+    if not x.LOCALE.fullmatch(rec["locale"]):
+        return out + ["invalid locale tag"]
     if "reference_record" in rec:
-        match = [r for r in reference if r["id"] == rec["reference_record"] and r["status"] == "accepted"]
-        if not match:
+        match = [r for r in reference if r["id"] == rec["reference_record"]]
+        if len(match) != 1 or match[0]["status"] != "accepted":
             out.append("reference_record is not an accepted record")
+        elif not same_text(rec["target"], match[0]["orthography"]):
+            out.append("reference_record describes another word")
         else:
-            known = {x.same_ipa(p["ipa"]) for p in match[0]["pronunciations"]}
-            if x.match_key(rec["target"]) != x.match_key(match[0]["orthography"]):
-                out.append("reference_record describes another word")
-            if not accepted <= known:
+            usable, variants = applicable_forms(rec, match[0])
+            if not usable:
+                out.append("reference_record has no pronunciation for this locale, context and scope")
+            elif not accepted <= usable:
                 out.append("accepted_ipa is not supported by reference_record")
-            accepted |= known
+            accepted |= variants
     if rec["assessment"] != "unresolved" and x.same_ipa(rec["observed_ipa"]) in accepted:
         out.append("reported as an error, but the observed form is an accepted variant")
     if rec["assessment"] == "confirmed":
@@ -173,9 +209,8 @@ def run_checks(xsd_dir=None):
     assert len(ids) == len(set(ids)), "record IDs must be unique across candidates and reference"
     if not ref["records"]:
         assert ref["status"] == "not_released" and ref["license"] is None
-    else:
-        problems = export_dataset.release_problems(ref)
-        assert not problems, problems
+    problems = export_dataset.release_problems(ref)
+    assert not problems, problems
     # The acceptance gate cannot be bypassed by status alone.
     promoted = copy.deepcopy(cand["records"][1]) | {"status": "accepted"}
     must_fail(rv, promoted, "accepted without E3 review, cleared rights, license")
