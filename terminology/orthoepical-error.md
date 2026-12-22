@@ -26,3 +26,16 @@ Illustrative: lead read as /liːd/ in a sentence about the metal, where /lɛd/ i
 - [Artificial Analysis: Pronunciation Robustness](https://artificialanalysis.ai/methodology/text-to-speech/pronunciation-robustness-overview) — existing pronunciation evaluation, not an endorsement.
 
 Intended canonical URL: https://orthoepical.com/orthoepical-error/ (not asserted live). Cite the versioned repository document until verified deployment.
+
+## Proposed clarifications (draft, not part of version 1.0)
+Proposed 2026-12-22 for review. Version 1.0 above is unchanged and remains the reference text. If this section is adopted, it takes precedence over any guidance in version 1.0 or in REPORTING.md that is inconsistent with it; until then, version 1.0 applies.
+
+1. **Primary use.** OE-001 is written mainly for machine-generated speech, such as text-to-speech, voice agents and dubbing. It is not designed for grading language learners, accents or dialects.
+2. **Same written form, or a different item.** Choosing the wrong reading of the same written word is in scope as `contextual_mismatch`: *lead* read as /liːd/ in a sentence about the metal. Producing a different item is out of scope: a substituted word, or a wrong expansion of a number, date, unit or abbreviation, such as *St.* read as "Street" before a saint's name. If the expansion is right but the resulting word is mispronounced, OE-001 applies to that word. If the context does not show which expansion was intended, the case is neither; it is kept for quality-assurance review outside the OE-001 error-record format.
+3. **Order of judgement.** Check scope first, then evidence, then accepted variants, and only then choose tags.
+   - If the intended item is unclear, or no usable reference with a documented scope applies, keep the case for quality-assurance review outside the OE-001 error-record format. Do not create an OE-001 record and do not invent an accepted pronunciation.
+   - If a usable accepted set can be documented truthfully from a scoped reference but that reference is contested, an OE-001 record with assessment `unresolved` may be made under the existing schema. No correction is handed off from it.
+   - An accepted variant for the locale and context, or a case outside scope, is not an error.
+   - No observation is confirmed automatically. Tags remain non-exclusive.
+4. **Open point.** Version 1.0 has no tag for lexical tone or pitch accent, and the v1.0.0 reference publication places prosody other than lexical stress out of scope while this file is silent. This draft adds no tag; that needs a later version decision.
+5. **Kind of term.** OE-001 is a reporting convention. It is not a newly discovered phenomenon or an established standard.
