@@ -22,5 +22,6 @@
 
 | D-018 | 2026-12-01 | Public inventory retains candidate metadata and source links only; pending transcriptions withheld; tests use synthetic fixtures. Earlier public branch/PR history may remain accessible; no history purge claimed. |
 | D-019 | 2026-12-01 | Prioritize exact headword verification for Orthoepical; retain Tiziri unresolved, not a release blocker. |
+| D-020 | 2026-12-22 | Exports fail closed: PLS holds at most one unconditional pronunciation per word and locale; scoped, contextual or contested forms are held and reported; the export directory must equal the one current release. Cases without a usable reference stay in QA, outside OE-001 records. |
 
 Open: trademark/domain history review; license activation (LICENSING.md); qualified independent reviewers for all 12 candidates; G50-012 remains unresolved until sourced; Zenodo deposit; repository settings (governance/repository-settings.md); asking-price publication decision; engine tests. No external validation claimed.
